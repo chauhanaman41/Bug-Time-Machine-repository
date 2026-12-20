@@ -52,11 +52,23 @@ def keyboard():
             termios.tcsetattr(fd, termios.TCSADRAIN, old)
 
 
-def interact(plain, repo):
+def interact(plain, repo, local_demo=False):
     state = Screen(repo)
+    if local_demo:
+        if not sys.platform.startswith("linux") or sys.version_info[:2] != (3,12):
+            sys.exit("Local demo requires Linux and the Python 3.12 product environment.")
+        from console.operator_ui import Operator
+        from btm.local_service import run_local
+        state = Operator(run_local)
+    def frame(w,h,color):
+        return state.render(w,h,color) if local_demo else render(state,w,h,color)
+    def send(key):
+        if local_demo and state.confirm and key=="y":
+            print("Working locally. Docker replay may take up to two minutes.", flush=True)
+        state.handle(key)
     if plain:
         while not state.done:
-            print("\n".join(render(state, 90, 28, False)))
+            print("\n".join(frame(90, 28, False)))
             try:
                 value = input("Value or /cancel > " if state.fields else "Key (blank = Enter, j/k move) > ")
             except EOFError:
@@ -67,14 +79,14 @@ def interact(plain, repo):
                 state.handle("ENTER")
             else:
                 key = value.strip()
-                state.handle("ESC" if value == "/cancel" else key.lower() or "ENTER")
+                send("ESC" if value == "/cancel" else key.lower() or "ENTER")
         return
     with keyboard() as read:
         try:
             print("\x1b[?1049h\x1b[?25l", end="")
             while not state.done:
                 size = shutil.get_terminal_size()
-                lines = render(state, *size, color="NO_COLOR" not in os.environ)
+                lines = frame(*size, color="NO_COLOR" not in os.environ)
                 print("\x1b[H\x1b[2J" + "\n".join(lines), end="", flush=True)
                 key = read()
                 if size.columns < 56 or size.lines < 16:
@@ -83,13 +95,14 @@ def interact(plain, repo):
                     continue
                 key = {"\r":"ENTER", "\n":"ENTER", "\x03":"QUIT", "\t":"TAB",
                        "\x1b":"ESC", "\x08":"BACK", "\x7f":"BACK"}.get(key, key)
-                state.handle(key.lower() if len(key) == 1 and not state.fields else key)
+                send(key.lower() if len(key) == 1 and not state.fields else key)
         finally:
             print("\x1b[0m\x1b[?25h\x1b[?1049l", end="", flush=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description="Bug Time Machine | offline workbench")
+    parser.add_argument("--local-demo",action="store_true",help="Linux Python 3.12 local capture and Docker replay")
     parser.add_argument("--repo", type=Path, default=ROOT,
                         help="trusted checkout for Git comparisons only")
     group = parser.add_mutually_exclusive_group()
@@ -117,7 +130,7 @@ def main():
     elif args.snapshot or (not args.plain and not (sys.stdin.isatty() and sys.stdout.isatty())):
         print("\n".join(render(Screen(repo), 88, 27, False)))
     else:
-        interact(args.plain, repo)
+        interact(args.plain, repo,args.local_demo)
 
 
 if __name__ == "__main__":

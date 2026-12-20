@@ -100,6 +100,12 @@ def verify_five_runs(
     Enforces Doc 16 §4.1: symptom-only predicates can NEVER promote to `same_failure_verified`.
     A 4/5 or fresh-worker mismatch ALWAYS yields `inconclusive`.
     """
+    if required_runs != BUD_REP_04_FINAL_REPEAT_COUNT:
+        raise ValueError("Verification requires exactly five final executions.")
+    if predicate.assessment_level not in (
+        EvidenceLevel.SYMPTOM, EvidenceLevel.REGISTERED_PREDICATE, EvidenceLevel.INDEPENDENT_ORACLE
+    ):
+        raise ValueError("Missing predicate evidence level.")
     now_dt = verified_at or dt.datetime.now(dt.timezone.utc)
     if predicate.image_digest != image_digest:
         return VerificationRecord(
@@ -152,7 +158,10 @@ def verify_five_runs(
         elif res.exception_class_id is not None and not matches_normalized_symptom(res, target):
             saw_other = True
 
-    if total < required_runs or matching < required_runs or not fresh_matched or not reset_ok:
+    # The last response can arrive after a timely dispatch.
+    if ledger.elapsed_seconds() >= ledger.limits.max_wall_seconds:
+        budget_exhausted = True
+    if budget_exhausted or total < required_runs or matching < required_runs or not fresh_matched or not reset_ok:
         outcome = (
             ReplayOutcome.DIFFERENT_FAILURE
             if saw_other and matching == 0

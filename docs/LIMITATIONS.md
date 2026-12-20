@@ -1,8 +1,10 @@
 # Build limitations and integration decisions
 
+> [Current local demo and commands](../SUBMISSION.md) | [Measured results and open gates](evidence/local_submission.md)
+
 **14 December 2026 • ADR-043 • Applies to the numbered drafts in this workspace**
 
-The deliverable includes an offline console and documentation. Source capture, trusted replay, command execution, live AWS and measured performance are still future work. The table below resolves known design collisions. It takes precedence over earlier examples and drafting notes. It is a proposed implementation baseline before any public v1 deployment. If deployed clients are later found, version the changes and migrate explicitly.
+The local demo now implements capture, signing, retrieval, Docker replay and reporting. Its support boundary is the three included scenarios. The table below resolves known design collisions. It takes precedence over earlier examples and drafting notes. It is a proposed implementation baseline before any public v1 deployment. If deployed clients are later found, version the changes and migrate explicitly.
 
 ## Contract decisions
 

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import struct
-from typing import Any
 
 from btm.contracts.common import (
     HEX128_RE,
@@ -23,7 +22,7 @@ from btm.contracts.limits import (
     UINT64_MAX,
 )
 from btm.errors import ProtocolError, SafeErrorCode, StrictJSONError
-from btm.strict_json import canonical_json_bytes, is_exact_int, parse_strict_json
+from btm.strict_json import is_exact_int, parse_strict_json
 
 _EXACT_KEYS = frozenset({"v", "e", "f", "u", "q", "t", "c", "o", "s", "i", "n", "p"})
 
@@ -45,7 +44,7 @@ def _validate_event_unit(unit: EventUnit) -> None:
         raise ProtocolError(SafeErrorCode.PROTOCOL_ERROR, "Invalid unit sequence.")
     if not is_exact_int(unit.t) or not (0 <= unit.t <= UINT64_MAX):
         raise ProtocolError(SafeErrorCode.PROTOCOL_ERROR, "Invalid timestamp.")
-    if not isinstance(unit.c, str) or not HEX128_RE.fullmatch(unit.c):
+    if type(unit.c) is not str or not HEX128_RE.fullmatch(unit.c):
         raise ProtocolError(SafeErrorCode.PROTOCOL_ERROR, "Invalid correlation ID.")
     if not is_exact_int(unit.o) or not (0 <= unit.o <= UINT32_MAX):
         raise ProtocolError(SafeErrorCode.PROTOCOL_ERROR, "Invalid operation ID.")
@@ -81,21 +80,14 @@ def _validate_event_unit(unit: EventUnit) -> None:
 def encode_event_json(unit: EventUnit) -> bytes:
     """Encode EventUnit as compact ASCII JSON <= 512 bytes (Doc 09 §7)."""
     _validate_event_unit(unit)
-    obj: dict[str, Any] = {
-        "v": unit.v,
-        "e": int(unit.e),
-        "f": unit.f,
-        "u": unit.u,
-        "q": str(unit.q),
-        "t": str(unit.t),
-        "c": unit.c,
-        "o": unit.o,
-        "s": unit.s,
-        "i": unit.i,
-        "n": unit.n,
-        "p": [[t.parameter_id, int(t.status), t.code] for t in unit.p],
-    }
-    encoded = canonical_json_bytes(obj)
+    # All fields are validated above. The only string is exactly 32 hex digits.
+    # Emit in canonical key order without allocating a dict and sorting on each event.
+    parts = ",".join(f"[{t.parameter_id},{int(t.status)},{t.code}]" for t in unit.p)
+    encoded = (
+        f'{{"c":"{unit.c}","e":{int(unit.e)},"f":{unit.f},"i":{unit.i},'
+        f'"n":{unit.n},"o":{unit.o},"p":[{parts}],"q":"{unit.q}",'
+        f'"s":{unit.s},"t":"{unit.t}","u":{unit.u},"v":1}}'
+    ).encode("ascii")
     if len(encoded) > EP_L04_MAX_DATAGRAM_BYTES:
         raise ProtocolError(SafeErrorCode.PROTOCOL_ERROR, "Encoded JSON event exceeds 512 bytes.")
     return encoded

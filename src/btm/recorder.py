@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 from btm.codec import decode_event_json
@@ -101,7 +102,25 @@ class _TokenBucket:
 
 
 class BoundedRingRecorder:
-    """Single-owner preallocated overwrite ring with strict Gate 1B admission (Doc 08)."""
+    """Single-owner ring with bounded metadata and on-demand payload storage."""
+    @classmethod
+    def for_host(
+        cls,
+        *,
+        policy: PrivacyPolicy,
+        srpd: ParameterDictionary,
+        cgroup: Path = Path("/sys/fs/cgroup"),
+    ) -> BoundedRingRecorder:
+        """Reserve at most 1/8 of visible free cgroup memory at an estimated 4 KiB per slot."""
+        capacity = FR_L02_RING_CAPACITY
+        try:
+            maximum = (cgroup / "memory.max").read_text().strip()
+            if maximum != "max":
+                available = int(maximum) - int((cgroup / "memory.current").read_text())
+                capacity = min(capacity, max(1, available // (8 * 4096)))
+        except (OSError, ValueError):
+            capacity = min(capacity, 4096)
+        return cls(policy=policy, srpd=srpd, capacity=capacity)
 
     def __init__(
         self,
@@ -124,7 +143,11 @@ class BoundedRingRecorder:
         self.slot_size = slot_size
         self.history_ns = history_ns
 
-        self._raw_slots: list[bytearray] = [bytearray(slot_size) for _ in range(capacity)]
+        if not 0 < slot_size <= FR_L04_JSON_DATAGRAM_MAX_BYTES:
+            raise ValueError("Invalid slot size.")
+        self._raw_slots: list[bytearray] = [bytearray() for _ in range(capacity)]
+        self._batch = 16
+        self._quiet_polls = 0
         self._slot_meta: list[SlotMeta | None] = [None] * capacity
         self._head = 0
         self._count = 0
@@ -175,8 +198,8 @@ class BoundedRingRecorder:
         assert meta is not None
         # Zero-fill evicted slot to avoid stale byte retention.
         buf = self._raw_slots[self._head]
-        for idx in range(meta.encoded_size):
-            buf[idx] = 0
+        buf[:] = bytes(meta.encoded_size)
+        buf.clear()
         self._slot_meta[self._head] = None
         self._encoded_bytes -= meta.encoded_size
         self._head = (self._head + 1) % self.capacity
@@ -239,8 +262,6 @@ class BoundedRingRecorder:
         tail = (self._head + self._count) % self.capacity
         buf = self._raw_slots[tail]
         buf[: len(raw)] = raw
-        for idx in range(len(raw), self.slot_size):
-            buf[idx] = 0
         seq = self._next_arrival_seq
         self._next_arrival_seq += 1
         self._slot_meta[tail] = SlotMeta(
@@ -260,16 +281,24 @@ class BoundedRingRecorder:
         self,
         receiver: UnixDatagramReceiver,
         *,
-        max_batch: int = FR_L07_RECEIVE_DISPATCH_BATCH,
+        max_batch: int | None = None,
         now_ns: int | None = None,
     ) -> int:
         received = 0
-        for _ in range(max_batch):
+        limit = self._batch if max_batch is None else min(max_batch, FR_L07_RECEIVE_DISPATCH_BATCH)
+        for _ in range(limit):
             dgram = receiver.try_recv()
             if dgram is None:
                 break
             self.ingest_datagram(dgram.payload, dgram.credentials, now_ns=now_ns)
             received += 1
+        if max_batch is None:
+            self._quiet_polls = self._quiet_polls + 1 if received <= limit // 4 else 0
+            if received == limit:
+                self._batch = min(2 * limit, FR_L07_RECEIVE_DISPATCH_BATCH)
+            elif self._quiet_polls >= 4:
+                self._batch = max(16, limit // 2)
+                self._quiet_polls = 0
         return received
 
     def drain_on_exit(
@@ -308,6 +337,7 @@ class BoundedRingRecorder:
         now_ns: int | None = None,
         drain_capped: bool = False,
         possible_unobserved_tail: bool = False,
+        process_only: bool = False,
     ) -> RingSnapshot | None:
         """Select an immutable bounded snapshot honoring FR-L10..FR-L13."""
         ts_ns = time.monotonic_ns() if now_ns is None else now_ns
@@ -322,7 +352,7 @@ class BoundedRingRecorder:
         try:
             self._expire_oldest(ts_ns)
             boundary = self.last_arrival_seq
-            deadline_ns = ts_ns + FR_L12_SCAN_SOFT_DEADLINE_MS * 1_000_000
+            deadline_ns = time.monotonic_ns() + FR_L12_SCAN_SOFT_DEADLINE_MS * 1_000_000
             selected: list[SlotMeta] = []
             used_bytes = 0
             truncated = False
@@ -339,11 +369,20 @@ class BoundedRingRecorder:
                         self.counters.snapshot_aborted_budget += 1
                         break
                 scanned += 1
-                idx = (self._head + offset) % self.capacity
+                # Correlated triggers arrive at the tail. Preserve the newest failure
+                # even when earlier context exceeds the selection limit.
+                position = total - offset - 1 if correlation_id is not None else offset
+                idx = (self._head + position) % self.capacity
                 meta = self._slot_meta[idx]
                 if meta is None or meta.arrival_seq > boundary:
                     continue
                 if session_epoch is not None and meta.session_epoch != session_epoch:
+                    continue
+                if process_only and (
+                    meta.unit.e not in (EventType.RESOURCE, EventType.HEALTH)
+                    or meta.unit.o != 0
+                    or meta.unit.c != "0" * 32
+                ):
                     continue
                 if correlation_id is not None and meta.unit.c != correlation_id:
                     continue
@@ -356,7 +395,8 @@ class BoundedRingRecorder:
                 selected.append(meta)
                 used_bytes += meta.encoded_size
 
-            # Keep P0 records first if an unusual mix appeared.
+            if correlation_id is not None:
+                selected.reverse()
             self.counters.snapshot_admitted += 1
             return RingSnapshot(
                 boundary_seq=boundary,
@@ -376,7 +416,15 @@ class BoundedRingRecorder:
             self._active_snapshots -= 1
 
     def health_summary(self) -> dict[str, Any]:
+        span_ns = 0
+        if self._count:
+            oldest = self._slot_meta[self._head]
+            newest = self._slot_meta[(self._head + self._count - 1) % self.capacity]
+            assert oldest is not None and newest is not None
+            span_ns = max(0, newest.receipt_ns - oldest.receipt_ns)
         return {
+            "retained_span_ms": span_ns // 1_000_000,
+            "dispatch_batch": self._batch,
             "count": self._count,
             "capacity": self.capacity,
             "encoded_bytes": self._encoded_bytes,

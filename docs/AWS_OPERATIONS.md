@@ -1,8 +1,10 @@
 # AWS architecture, efficiency and validation
 
+> [Current local demo and commands](../SUBMISSION.md) | [Measured results and open gates](evidence/local_submission.md)
+
 ## Deployment boundary
 
-The offline workbench has no AWS client. For the v1 service, start with the SAM stack in [18](backend/18.AWS_SAM_IMPLEMENTATION_GUIDE.md), the corrected [API contract](backend/19.API_AND_STORAGE_CONTRACTS.md) and [ADR-043](LIMITATIONS.md). The stack examples are design inputs. A deployable template and built handlers remain to be created.
+The offline workbench has no AWS client. For the v1 service, start with the SAM stack in [18](backend/18.AWS_SAM_IMPLEMENTATION_GUIDE.md), the corrected [API contract](backend/19.API_AND_STORAGE_CONTRACTS.md) and [ADR-043](LIMITATIONS.md). The stack examples are design inputs. The repository includes template.yaml and Lambda adapters. The local operator uses SQLite and local keys. It never deploys this template.
 
 ```mermaid
 flowchart LR

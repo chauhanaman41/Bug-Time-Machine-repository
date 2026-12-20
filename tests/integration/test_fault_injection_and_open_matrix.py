@@ -624,9 +624,15 @@ def test_derive_public_contract_ambiguity_export_cli_and_open_matrix(
         "argv",
         ["btm", "--format", "json", "export-test", str(art_path), "--output-dir", str(exp_dir), "--kind", "regression", "--oracle-verified"],
     )
+    # The fixture claims five successes in three attempts. A flag cannot attest it.
+    assert cli_main() == 8
+    assert json.loads(capsys.readouterr().out)["status"] == "rejected"
+    assert not exp_dir.exists()
+    monkeypatch.setattr(sys,"argv",["btm","--format","json","export-test",str(art_path),
+                                     "--output-dir",str(exp_dir),"--kind","reproducer"])
     assert cli_main() == 0
     exp_out = json.loads(capsys.readouterr().out.strip())
-    assert exp_out["data"]["kind"] == "regression"
+    assert exp_out["data"]["kind"] == "reproducer"
     assert Path(exp_out["data"]["script"]).is_file()
 
     # 4. Open 12-scenario bug-agnostic evaluation matrix.

@@ -1,5 +1,7 @@
 # How to build and qualify Bug Time Machine
 
+> [Current local demo and commands](../SUBMISSION.md) | [Measured results and open gates](evidence/local_submission.md)
+
 Use this guide from the project root. The first section works today. All later commands assume the relevant files, pinned tools, test cases and isolated hosts have been built. Do not interpret an empty suite, an executable on PATH or a design example as evidence.
 
 ## Available now

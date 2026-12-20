@@ -102,6 +102,25 @@ def test_unix_dgram_ipc_auth_and_scm_rights_reject() -> None:
 
 
 @pytest.mark.recorder
+@pytest.mark.parametrize(
+    "rate,seconds,expected", [(1, 30, 30), (200, 60, 12000), (1000, 30, 16384)]
+)
+def test_retained_history_by_simulated_rate(demo_policy, demo_srpd, rate, seconds, expected):
+    """Deterministic arrival times test capacity, independent of machine speed."""
+    rec = BoundedRingRecorder(policy=demo_policy, srpd=demo_srpd)
+    creds = PeerCredentials(pid=100, uid=1000, gid=1000)
+    rec.enroll_producer(EnrolledProducer(7, "e" * 32, 100, 1000, 1000))
+    count = rate * seconds
+    for seq in range(1, count + 1):
+        assert rec.ingest_datagram(_make_unit(seq), creds, now_ns=seq * 1_000_000_000 // rate)
+    assert rec.count == expected
+    assert rec.health_summary()["retained_span_ms"] == (expected - 1) * 1000 // rate
+    assert rec.counters.evicted_capacity == count - expected
+    assert rec.counters.sequence_gaps == 0
+    assert rec.encoded_bytes <= rec.max_ring_bytes
+
+
+@pytest.mark.recorder
 def test_ring_expiry_wraparound_gaps_and_snapshot_bounds(demo_policy, demo_srpd) -> None:
     rec = BoundedRingRecorder(
         policy=demo_policy,
@@ -114,7 +133,9 @@ def test_ring_expiry_wraparound_gaps_and_snapshot_bounds(demo_policy, demo_srpd)
     rec.enroll_producer(EnrolledProducer(7, "e" * 32, 100, 1000, 1000))
 
     # Unknown sender rejected
-    assert not rec.ingest_datagram(_make_unit(1), PeerCredentials(pid=999, uid=1000, gid=1000), now_ns=10)
+    assert not rec.ingest_datagram(
+        _make_unit(1), PeerCredentials(pid=999, uid=1000, gid=1000), now_ns=10
+    )
     assert rec.counters.unknown_sender == 1
 
     # Spoofed producer_id rejected
@@ -144,9 +165,33 @@ def test_ring_expiry_wraparound_gaps_and_snapshot_bounds(demo_policy, demo_srpd)
     assert rec.counters.snapshot_rate_suppressed == 1
 
 
+def test_adaptive_burst_and_recovery(tmp_path, demo_policy, demo_srpd):
+    from types import SimpleNamespace
+
+    (tmp_path / "memory.max").write_text(str(64 * 1024**2))
+    (tmp_path / "memory.current").write_text(str(16 * 1024**2))
+    rec = BoundedRingRecorder.for_host(policy=demo_policy, srpd=demo_srpd, cgroup=tmp_path)
+    assert rec.capacity == 1536
+    cred = PeerCredentials(pid=100, uid=1000, gid=1000)
+    rec.enroll_producer(EnrolledProducer(7, "e" * 32, 100, 1000, 1000))
+    events = iter(SimpleNamespace(payload=_make_unit(i), credentials=cred) for i in range(1, 1401))
+    receiver = SimpleNamespace(try_recv=lambda: next(events, None))
+    assert [rec.poll_receiver(receiver) for _ in range(4)] == [16, 32, 64, 128]
+    while rec.poll_receiver(receiver):
+        pass
+    for _ in range(12):
+        rec.poll_receiver(receiver)
+    assert rec.health_summary()["dispatch_batch"] == 16
+    snapshot = rec.capture_snapshot(correlation_id="a" * 32)
+    assert snapshot.truncated_by_budget and snapshot.records[-1].unit.q == 1400
+    assert len(snapshot.records) <= 1024 and snapshot.records[0].unit.q < 1400
+
+
 @pytest.mark.recorder
 @pytest.mark.skipif(not _HAS_LINUX_CREDS, reason="Requires Linux AF_UNIX SO_PASSCRED")
-def test_fastapi_sdk_nonblocking_and_zero_body_retention(demo_policy, demo_srpd, tmp_path: Path) -> None:
+def test_fastapi_sdk_nonblocking_and_zero_body_retention(
+    demo_policy, demo_srpd, tmp_path: Path
+) -> None:
     db_path = tmp_path / "orders.sqlite3"
     create_synthetic_profile_db(db_path)
 
@@ -231,8 +276,8 @@ def test_supervisor_sigkill_drain_preserves_received_events(demo_policy, demo_sr
                 "import socket, sys, time; "
                 "s = socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM); "
                 "s.connect(sys.argv[1]); "
-                "msg = b'{\"v\":1,\"e\":1,\"f\":0,\"u\":7,\"q\":\"1\",\"t\":\"1000\","
-                "\"c\":\"00112233445566778899aabbccddeeff\",\"o\":12,\"s\":1,\"i\":0,\"n\":1,\"p\":[[4,0,4]]}'; "
+                'msg = b\'{"v":1,"e":1,"f":0,"u":7,"q":"1","t":"1000",'
+                '"c":"00112233445566778899aabbccddeeff","o":12,"s":1,"i":0,"n":1,"p":[[4,0,4]]}\'; '
                 "s.send(msg); "
                 "sys.stdout.write('SENT\\n'); sys.stdout.flush(); "
                 "time.sleep(30)"
@@ -261,7 +306,9 @@ def test_supervisor_sigkill_drain_preserves_received_events(demo_policy, demo_sr
             assert obs.signal_number == int(signal.SIGKILL)
             assert decision.classification == Classification.ACTIONABLE
             assert snap is not None
-            assert len(snap.records) == 1
+            # Drain still succeeds, but a process exit cannot identify a request.
+            assert recorder.count == 1
+            assert snap.records == ()
             assert snap.possible_unobserved_tail is True
 
     assert SDKReason.OK == 0

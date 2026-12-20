@@ -1,5 +1,4 @@
 """Read-only audit for the BTM specification set. Run from any working directory."""
-from pathlib import Path
 import ast
 import datetime as dt
 import hashlib
@@ -7,6 +6,7 @@ import json
 import re
 import struct
 import sys
+from pathlib import Path
 from urllib.parse import unquote
 from xml.etree import ElementTree
 
@@ -40,6 +40,7 @@ def audit():
                 issues.append(f"Duplicate document {number}")
             docs[number] = raw
         fence = None
+        language, start = "", 0
         columns = None
         snippet = []
         for i, line in enumerate(raw.splitlines(), 1):

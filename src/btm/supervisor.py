@@ -113,6 +113,7 @@ class ProcessSupervisor:
         if decision.should_snapshot:
             snapshot = recorder.capture_snapshot(
                 session_epoch=session_epoch,
+                process_only=True,
                 drain_capped=capped,
                 possible_unobserved_tail=True,
             )

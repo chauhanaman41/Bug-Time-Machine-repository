@@ -1,5 +1,7 @@
 # Bug Time Machine — Reconstruction Innovations Integration
 
+> [Current local demo and commands](../../SUBMISSION.md) | [Measured results and open gates](../evidence/local_submission.md)
+
 > **Proposed extension · PRD v1.1** — MEM-01 and GEN-02 extend the candidate interface only after qualification. PAR-02 must share the existing budget. See [the AWS roadmap](../foundation/PORTABLE_CAPTURE_AND_AWS_REPLAY.md).
 
 | Control | Value |

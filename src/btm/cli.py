@@ -84,6 +84,9 @@ def _version_callback(value: bool) -> None:
 @app.callback()
 def root_callback(
     ctx: typer.Context,
+    local_demo: bool = typer.Option(
+        False, "--local-demo", help="Use private Linux demo storage and local Docker only."
+    ),
     config: Path = typer.Option(Path("btm.yaml"), "--config", help="Local trusted config path."),
     output_format: str = typer.Option("text", "--format", help="Output mode: text or json."),
     no_color: bool = typer.Option(False, "--no-color", help="Disable ANSI styling."),
@@ -101,11 +104,44 @@ def root_callback(
         typer.echo("Invalid --format; choose text or json.", err=True)
         raise typer.Exit(code=EXIT_USAGE)
     ctx.obj = {
+        "local_demo": local_demo,
         "config": config,
         "format": output_format,
         "no_color": no_color or ("NO_COLOR" in os.environ),
         "quiet": quiet,
     }
+
+
+def _local(ctx: typer.Context, command: str) -> None:
+    if not ctx.obj.get("local_demo"):
+        return
+    from btm.local_service import run_local
+
+    try:
+        data = run_local(command, **ctx.params)
+    except Exception as exc:
+        reason = exc.code if isinstance(exc, BTMError) else SafeErrorCode.IO_UNAVAILABLE.value
+        code = {
+            SafeErrorCode.USAGE_INVALID.value: EXIT_USAGE,
+            SafeErrorCode.HOST_ISOLATION_UNAVAILABLE.value: EXIT_ISOLATION,
+            SafeErrorCode.ENROLL_INVALID.value: EXIT_CONFIG,
+            SafeErrorCode.IO_UNAVAILABLE.value: EXIT_IO,
+        }.get(reason, EXIT_INVALID)
+        _emit(
+            ctx, command=command, status="rejected", reason_code=reason, data=None, exit_code=code
+        )
+        return
+    code = EXIT_OK
+    if command == "replay":
+        code = EXIT_SYMPTOM if data["result"] == "symptom_match" else EXIT_INCONCLUSIVE
+    _emit(
+        ctx,
+        command=command,
+        status="ok" if code == 0 else "incomplete",
+        reason_code=data.get("result", SafeErrorCode.OK.value),
+        data={"scope": "local_demo", **data},
+        exit_code=code,
+    )
 
 
 @app.command("init")
@@ -203,13 +239,14 @@ def cmd_doctor(
 @app.command("enroll")
 def cmd_enroll(
     ctx: typer.Context,
-    config_path: Path = typer.Option(..., "--config"),
+    config_path: Path = typer.Option(Path("btm.toml"), "--config"),
     policy_path: Path | None = typer.Option(None, "--policy"),
     srpd_path: Path | None = typer.Option(None, "--srpd"),
     dry_run: bool = typer.Option(False, "--dry-run"),
     approve_policy_ref: str | None = typer.Option(None, "--approve-policy-ref"),
 ) -> None:
     """Review or validate an approved local policy + SRPD binding for any enrolled app."""
+    _local(ctx, "enroll")
     from btm.parameter_dictionary import dictionary_sha256, load_srpd_file
     from btm.privacy import load_policy_file, validate_policy_binding
 
@@ -283,10 +320,12 @@ def cmd_enroll(
 @app.command("run")
 def cmd_run(
     ctx: typer.Context,
+    case: str = typer.Option("quote", "--case", help="Local demo: quote, reserve, profile."),
     app_id: str = typer.Option("demo_orders", "--app-id"),
     detach: bool = typer.Option(False, "--detach"),
 ) -> None:
     """Supervise an enrolled application (requires qualified Linux host and active build)."""
+    _local(ctx, "run")
     _ = detach
     if not IDENT_RE.fullmatch(app_id):
         _emit(
@@ -314,7 +353,7 @@ def cmd_incidents_list(
     limit: int = typer.Option(LIST_LIMIT_DEFAULT, "--limit"),
     cursor: str | None = typer.Option(None, "--cursor"),
 ) -> None:
-    _ = cursor
+    _local(ctx, "incidents.list")
     if not IDENT_RE.fullmatch(app_id) or not (1 <= limit <= LIST_LIMIT_MAX):
         _emit(
             ctx,
@@ -336,6 +375,7 @@ def cmd_incidents_list(
 
 @incidents_app.command("show")
 def cmd_incidents_show(ctx: typer.Context, incident_id: str) -> None:
+    _local(ctx, "incidents.show")
     if not UUID4_RE.fullmatch(incident_id):
         _emit(
             ctx,
@@ -362,7 +402,7 @@ def cmd_fetch(
     output: Path | None = typer.Option(None, "--output"),
     no_image: bool = typer.Option(False, "--no-image"),
 ) -> None:
-    _ = (output, no_image)
+    _local(ctx, "fetch")
     if not UUID4_RE.fullmatch(incident_id):
         _emit(
             ctx,
@@ -392,7 +432,7 @@ def cmd_replay(
     no_export: bool = typer.Option(False, "--no-export"),
 ) -> None:
     """Verify signed capsule and replay in restricted Docker sandbox (never falls back)."""
-    _ = (report, output_dir, no_export)
+    _local(ctx, "replay")
     if strategy not in ("incident-guided", "generic"):
         _emit(
             ctx,
@@ -432,6 +472,7 @@ def cmd_export_test(
     oracle_verified: bool = typer.Option(False, "--oracle-verified"),
 ) -> None:
     """Export safe data-only fixture and static template from a verified local artifact JSON."""
+    _local(ctx, "export-test")
     import uuid
 
     from btm.contracts.common import EvidenceLevel, ReplayOutcome, VerificationMethod
@@ -497,7 +538,8 @@ def cmd_export_test(
             record=rec,
             synthetic_fixture=doc["synthetic_fixture"],
             kind=kind,
-            has_independent_oracle=oracle_verified,
+            # An untrusted file and a caller flag cannot establish oracle provenance.
+            has_independent_oracle=False,
         )
     except (BTMError, KeyError, ValueError) as exc:
         code = exc.code if isinstance(exc, BTMError) else SafeErrorCode.CAP_SCHEMA_INVALID.value
@@ -525,6 +567,7 @@ def cmd_report_submit(
     result_path: Path,
     incident_id: str = typer.Option(..., "--incident-id"),
 ) -> None:
+    _local(ctx, "report.submit")
     if not UUID4_RE.fullmatch(incident_id):
         _emit(
             ctx,
@@ -558,6 +601,7 @@ def cmd_spool_status(
     ctx: typer.Context,
     spool_dir: Path = typer.Option(Path(".btm-state/spool"), "--spool-dir"),
 ) -> None:
+    _local(ctx, "spool.status")
     try:
         spool = IncidentSpool(spool_dir)
         data = spool.status()
@@ -587,6 +631,7 @@ def cmd_spool_sync(
     dry_run: bool = typer.Option(False, "--dry-run"),
     spool_dir: Path = typer.Option(Path(".btm-state/spool"), "--spool-dir"),
 ) -> None:
+    _local(ctx, "spool.sync")
     if not (1 <= limit <= 100):
         _emit(
             ctx,

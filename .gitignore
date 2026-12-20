@@ -14,7 +14,14 @@ htmlcov/
 .sam-local/
 .build/
 .btm-state/
+.btm-demo/
+.cache/
 .runtime/
+/Bug-Time-Machine/
+*.tar
+*.tar.gz
+*.tgz
+*.zip
 dist/
 build/
 .env

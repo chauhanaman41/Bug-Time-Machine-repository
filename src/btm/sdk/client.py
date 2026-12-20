@@ -134,14 +134,14 @@ class BTMSDKClient:
             return ObservationResult(0, 0, 0, SDKReason.UNREGISTERED_OPERATION)
 
         corr = correlation_id or self.current_correlation_id()
-        sorted_feats = tuple(sorted(features, key=lambda t: t.parameter_id))
+        sorted_feats = features if len(features)<2 else tuple(sorted(features, key=lambda t: t.parameter_id))
         if len(sorted_feats) > EP_L01_MAX_FEATURES_PER_UNIT * EP_L02_MAX_UNITS_PER_OBSERVATION:
             return ObservationResult(0, 0, 0, SDKReason.EXTRACTION_LIMIT)
 
         # Partition into units of <= 8 tuples (Doc 09 §6).
         chunks: list[tuple[FeatureTuple, ...]] = []
-        if not sorted_feats:
-            chunks.append(())
+        if len(sorted_feats) <= EP_L01_MAX_FEATURES_PER_UNIT:
+            chunks.append(sorted_feats)
         else:
             for offset in range(0, len(sorted_feats), EP_L01_MAX_FEATURES_PER_UNIT):
                 chunks.append(sorted_feats[offset : offset + EP_L01_MAX_FEATURES_PER_UNIT])

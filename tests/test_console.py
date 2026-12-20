@@ -1,10 +1,10 @@
 """Offline checks. A disposable Git fixture never modifies the project checkout."""
 import os
-from pathlib import Path
 import shutil
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from console.lab import CASES, challenge

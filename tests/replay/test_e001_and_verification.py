@@ -9,6 +9,7 @@ NOT Docker H3 container isolation (which stays BLOCKED until Docker daemon runs)
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -379,6 +380,27 @@ def test_budget_ledger_4_of_5_inconclusive_and_strategy_errors() -> None:
     )
     assert ver.matching_runs == 4 and ver.total_runs == 5
     assert ver.result == ReplayOutcome.INCONCLUSIVE
+
+    def check_final(*, count=5, level=EvidenceLevel.REGISTERED_PREDICATE, late=False):
+        budget = BudgetLedger.start()
+
+        def fresh(_):
+            if late:
+                budget.start_monotonic -= budget.limits.max_wall_seconds + 1
+            return match_res
+
+        return verify_five_runs(
+            candidate={"quantity": 0}, target=target, predicate=replace(pred, assessment_level=level),
+            ledger=budget, image_digest=DEMO_IMAGE_DIGEST, required_runs=count,
+            run_on_persistent=lambda _: match_res, run_on_fresh_worker=fresh,
+        )
+
+    with pytest.raises(ValueError, match="five"):
+        check_final(count=1)
+    with pytest.raises(ValueError, match="evidence level"):
+        check_final(level=EvidenceLevel.NONE)
+    late_result = check_final(late=True)
+    assert late_result.budget_exhausted and late_result.result == ReplayOutcome.INCONCLUSIVE
 
     # Doc 19 §9.4 rejects invalid and unclamped >120_000 ms
     invalid_rec = type(ver)(**{**ver.__dict__, "result": ReplayOutcome.INVALID})

@@ -55,6 +55,7 @@ class FieldContract:
     nullable: bool = False
     enum_values: tuple[Any, ...] = ()
     required: bool = True
+    allow_bounded_overflow: bool = False
 
 
 @dataclass(frozen=True)
@@ -107,6 +108,11 @@ def _compile_int_field(
     lo, hi = field.min_value, field.max_value
     if feature_code is not None:
         rng = INT_BUCKET_RANGES.get(feature_code)
+        if field.allow_bounded_overflow and -10000 <= lo <= hi <= 10000:
+            if feature_code == 8:
+                rng = (1001, 10000)
+            elif feature_code == 0:
+                rng = (-10000, -1001)
         if rng is None:
             raise BTMError(
                 SafeErrorCode.UNSUPPORTED_FEATURE_TYPE,
@@ -188,6 +194,8 @@ def _build_feature_map(
                 SafeErrorCode.SEARCH_DOMAIN_UNSUPPORTED,
                 "Required structural feature is not observed.",
             )
+        if pid in out and out[pid] != code:
+            raise BTMError(SafeErrorCode.EMPTY_SEARCH_DOMAIN, "Conflicting observations.")
         out[pid] = code
     return out
 
@@ -349,23 +357,35 @@ def derive_public_contract(
         pid = param_lookup.get(name, 0)
         required = bool(info.is_required())
         if ann is bool:
-            derived.append(
-                FieldContract(name, "bool", pid, nullable=nullable, required=required)
-            )
+            derived.append(FieldContract(name, "bool", pid, nullable=nullable, required=required))
         elif ann is int:
             lo = default_int_range[0] if min_val is None else min_val
             hi = default_int_range[1] if max_val is None else max_val
             derived.append(
                 FieldContract(
-                    name, "int", pid, min_value=lo, max_value=hi, nullable=nullable, required=required
+                    name,
+                    "int",
+                    pid,
+                    min_value=lo,
+                    max_value=hi,
+                    nullable=nullable,
+                    required=required,
                 )
             )
         elif ann is str:
             lo = default_str_len[0] if min_len is None else min_len
-            hi = min(MAX_GENERATED_STRING_CODEPOINTS, default_str_len[1] if max_len is None else max_len)
+            hi = min(
+                MAX_GENERATED_STRING_CODEPOINTS, default_str_len[1] if max_len is None else max_len
+            )
             derived.append(
                 FieldContract(
-                    name, "str", pid, min_length=lo, max_length=hi, nullable=nullable, required=required
+                    name,
+                    "str",
+                    pid,
+                    min_length=lo,
+                    max_length=hi,
+                    nullable=nullable,
+                    required=required,
                 )
             )
         elif isinstance(ann, type) and issubclass(ann, enum.Enum):

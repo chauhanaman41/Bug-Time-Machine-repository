@@ -4,11 +4,11 @@
 
 Investigate a failure using approved evidence and synthetic requests. The long-term goal is replay on the original registered build without retaining private request bodies.
 
-**Working today** — an offline terminal console, three fictional examples with competing fixes, a Git file counter, a local Python import map, a command draft builder, an environment inventory, a guide reader and a documentation checker.
+**Start the connected demo** with `bash scripts/demo.sh ui` in Ubuntu or WSL2. Follow the [reviewer guide](SUBMISSION.md) to capture a FastAPI failure, verify the signed envelope and replay it inside Docker. The [results](docs/evidence/local_submission.md) cover the local terminal, CLI, adaptive recorder and blind synthetic search.
 
-**Still planned** — the enrolled FastAPI service, capture SDK, flight recorder, production CLI, signed capsules, isolated application replay, connected terminal and deployed AWS services. No real incident or user input is needed for the preview.
+The connected demo handles quote, inventory and profile failures. The AWS backend has separate integration evidence. Generic enrollment, sustained load and independent accuracy qualification remain open.
 
-## Launch
+## Launch the offline console
 
 From the project directory in Windows Terminal, PowerShell or a POSIX terminal with Python 3.10+ run
 
@@ -27,7 +27,7 @@ This folder does not need Git history to run the console. For a revision compari
 | Operate or extend the interface | [Terminal guide](docs/TUI.md) |
 | Understand the proposed differentiator | [Can the same incident point to two fixes?](docs/REPLAY_AMBIGUITY.md) |
 | See corrected conflicts and remaining build risks | [Decision table and risk register](docs/LIMITATIONS.md) |
-| Check the actual state of this workspace | [Inventory and observed results](docs/evidence/M0_inventory.md) |
+| Check the actual state of this workspace | [Build review](docs/evidence/build_review_6f694c3.md) and [initial inventory](docs/evidence/M0_inventory.md) |
 | Build or test the product | [Implementation and qualification](docs/BUILD_AND_TEST.md) |
 | Plan infrastructure and spend | [AWS operations](docs/AWS_OPERATIONS.md) |
 | Explore supported adapters and future cloud replay | [Extension roadmap](docs/foundation/PORTABLE_CAPTURE_AND_AWS_REPLAY.md) |

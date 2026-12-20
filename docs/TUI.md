@@ -1,6 +1,10 @@
 # Operator console
 
-The console works offline with Python 3.10 or newer. It reads project files, displays commands and executes small synthetic examples. No AWS credentials, daemon, dependency installation or application enrollment are required.
+> [Current local demo and commands](../SUBMISSION.md) | [Measured results and open gates](evidence/local_submission.md)
+
+Run `bash scripts/demo.sh ui` for the connected Linux operator. Keys 1 through 9 select actions. Enter starts an action and Y confirms changes. Use C to change scenarios and J/K to choose a published incident. The rest of this guide covers the teaching console.
+
+The teaching console works offline with Python 3.10 or newer. It reads project files, displays commands and executes small synthetic examples. No AWS credentials, daemon, dependency installation or application enrollment are required.
 
 ## First two minutes
 

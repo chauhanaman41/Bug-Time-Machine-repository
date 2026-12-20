@@ -1,5 +1,7 @@
 # Can the same incident point to two different fixes?
 
+> [Current local demo and commands](../SUBMISSION.md) | [Measured results and open gates](evidence/local_submission.md)
+
 **AMB-01 • Product hypothesis • 14 December 2026**
 
 A developer reproduces an error, fixes it and ships. What if a second failure fits the original evidence equally well and survives that fix? BTM should show this before the release. Its proposed differentiator is a **paired repair check** that supplies two runnable synthetic counterexamples, a repair comparison and an offline way to ask which permitted observation would have distinguished them.

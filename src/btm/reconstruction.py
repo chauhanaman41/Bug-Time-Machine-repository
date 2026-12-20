@@ -97,8 +97,6 @@ def run_bounded_search(
     max_search_examples: int = 95,
 ) -> SearchOutcome:
     """Drive synthetic boundary probes + Hypothesis `database=None` under `BudgetLedger`."""
-    import random
-
     from hypothesis import HealthCheck, given, settings
 
     found_candidate: dict[str, Any] | None = None
@@ -113,6 +111,8 @@ def run_bounded_search(
     def _eval_one(candidate: dict[str, Any]) -> bool:
         nonlocal found_candidate, found_result, saw_other, other_result
         nonlocal budget_exhausted, stop_reason, tried
+        if found_candidate is not None or budget_exhausted:
+            return False
         key = repr(sorted(candidate.items()))
         if key in seen_keys:
             return False
@@ -160,9 +160,6 @@ def run_bounded_search(
             )
 
     # 2. Hypothesis search with database=None (persistent cache strictly disabled).
-    class _FoundSignal(Exception):
-        pass
-
     cap_examples = min(max_search_examples, ledger.remaining_executions())
     if cap_examples > 0:
         @settings(
@@ -174,24 +171,14 @@ def run_bounded_search(
         )
         @given(candidate=compiled.strategy)
         def _probe(candidate: dict[str, Any]) -> None:
-            if _eval_one(candidate):
-                raise _FoundSignal()
+            try:
+                _eval_one(candidate)
+            except BudgetExceeded:
+                return
 
-        rng = random.Random(seed)
-        _ = rng.random()
-        try:
-            from hypothesis import seed as hyp_seed
+        from hypothesis import seed as hyp_seed
 
-            hyp_seed(seed)(_probe)()
-        except _FoundSignal:
-            pass
-        except BudgetExceeded:
-            budget_exhausted = True
-        except Exception:
-            # Hypothesis may wrap BudgetExceeded in ExceptionGroup or re-raise.
-            if ledger.remaining_executions() <= ledger.limits.final_repeat_count:
-                budget_exhausted = True
-                stop_reason = "FINAL_REPEATS_RESERVED"
+        hyp_seed(seed)(_probe)()
 
     return SearchOutcome(
         found_candidate=found_candidate,

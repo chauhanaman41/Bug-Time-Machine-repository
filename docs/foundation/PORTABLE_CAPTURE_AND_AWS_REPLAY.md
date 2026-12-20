@@ -1,5 +1,7 @@
 # Portable capture, change impact and AWS replay
 
+> [Current local demo and commands](../../SUBMISSION.md) | [Measured results and open gates](../evidence/local_submission.md)
+
 PRD v1.1 companion • 14 December 2026 • Proposed • All experiments NOT_RUN
 
 The target is **any containerised app with a qualified adapter**, within its tested failure profiles. A container supplies an execution environment. The adapter supplies evidence, a reset procedure, synthetic fixtures and an independent way to recognize the failure. Hardware faults, races and unsupported state remain diagnostic cases. The first qualification target remains FastAPI on Linux amd64.

@@ -1,5 +1,7 @@
 # Bug Time Machine — Architecture Decision Register
 
+> [Current local demo and commands](../../SUBMISSION.md) | [Measured results and open gates](../evidence/local_submission.md)
+
 > **Proposed extension · PRD v1.1** — Keep the v1 decision register in force. Before enabling VM-02, record separate decisions on network isolation, exact image transport and verifier trust. PAR-02 depends on measured VM-02 results. See [Portable capture, change impact and AWS replay](PORTABLE_CAPTURE_AND_AWS_REPLAY.md).
 
 | Document metadata | Value |
