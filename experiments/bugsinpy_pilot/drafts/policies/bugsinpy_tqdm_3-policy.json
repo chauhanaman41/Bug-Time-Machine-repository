@@ -1,0 +1,104 @@
+{
+  "activation": "draft",
+  "app_id": "bugsinpy_tqdm_3",
+  "capture_mode": "structural_only",
+  "limits": {
+    "protocol_ref": "Doc09:JSON-v1",
+    "spec_ref": "Doc09:EP-L07"
+  },
+  "operations": [
+    {
+      "allowed_feature_sets": [
+        [
+          44
+        ],
+        [
+          45
+        ],
+        [
+          46
+        ],
+        [
+          44,
+          45
+        ],
+        [
+          45,
+          46
+        ],
+        [
+          44,
+          45,
+          46
+        ],
+        [
+          47
+        ],
+        [
+          44,
+          47
+        ],
+        [
+          45,
+          47
+        ],
+        [
+          44,
+          45,
+          47
+        ],
+        [
+          44,
+          45,
+          46,
+          47
+        ]
+      ],
+      "approved_fields": [
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-TQDM3-01",
+          "category": "structural",
+          "extractor": "boolean_category_v1",
+          "parameter_id": 44,
+          "schema_path": "has_iterable"
+        },
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-TQDM3-02",
+          "category": "structural",
+          "extractor": "boolean_category_v1",
+          "parameter_id": 45,
+          "schema_path": "total_present"
+        },
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-TQDM3-03",
+          "category": "structural",
+          "extractor": "integer_bucket_v1",
+          "parameter_id": 46,
+          "schema_path": "total"
+        },
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-TQDM3-04",
+          "category": "metadata_static",
+          "extractor": "registered_failure_v1",
+          "parameter_id": 47,
+          "schema_path": "exception_class"
+        }
+      ],
+      "forbidden_fields": [
+        "raw_iterable_items",
+        "desc",
+        "stdout_text"
+      ],
+      "operation_id": 402,
+      "profile_ref": "bool_tqdm_v1"
+    }
+  ],
+  "policy_format_version": 1,
+  "policy_id": "bugsinpy_tqdm_3_privacy_draft_v1",
+  "policy_version": "1.0",
+  "privacy_error_action": "drop_observation",
+  "source_build_registry_ref": "pilot:bugsinpy:bugsinpy_tqdm_3",
+  "srpd_id": "bugsinpy_tqdm_3_srpd",
+  "strict_default": "deny",
+  "unknown_field_action": "omit"
+}

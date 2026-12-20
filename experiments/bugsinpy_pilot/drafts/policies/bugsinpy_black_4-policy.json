@@ -1,0 +1,55 @@
+{
+  "activation": "draft",
+  "app_id": "bugsinpy_black_4",
+  "capture_mode": "structural_only",
+  "limits": {
+    "protocol_ref": "Doc09:JSON-v1",
+    "spec_ref": "Doc09:EP-L07"
+  },
+  "operations": [
+    {
+      "allowed_feature_sets": [
+        [
+          59
+        ],
+        [
+          60
+        ],
+        [
+          59,
+          60
+        ]
+      ],
+      "approved_fields": [
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-BK4-01",
+          "category": "structural",
+          "extractor": "boolean_category_v1",
+          "parameter_id": 59,
+          "schema_path": "has_previous_line"
+        },
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-BK4-02",
+          "category": "metadata_static",
+          "extractor": "registered_failure_v1",
+          "parameter_id": 60,
+          "schema_path": "exception_class"
+        }
+      ],
+      "forbidden_fields": [
+        "source_lines",
+        "file_path"
+      ],
+      "operation_id": 408,
+      "profile_ref": "empty_line_tracker_v1"
+    }
+  ],
+  "policy_format_version": 1,
+  "policy_id": "bugsinpy_black_4_privacy_draft_v1",
+  "policy_version": "1.0",
+  "privacy_error_action": "drop_observation",
+  "source_build_registry_ref": "pilot:bugsinpy:bugsinpy_black_4",
+  "srpd_id": "bugsinpy_black_4_srpd",
+  "strict_default": "deny",
+  "unknown_field_action": "omit"
+}

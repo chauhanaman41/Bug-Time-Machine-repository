@@ -1,0 +1,80 @@
+{
+  "activation": "draft",
+  "app_id": "bugsinpy_tqdm_1",
+  "capture_mode": "structural_only",
+  "limits": {
+    "protocol_ref": "Doc09:JSON-v1",
+    "spec_ref": "Doc09:EP-L07"
+  },
+  "operations": [
+    {
+      "allowed_feature_sets": [
+        [
+          41
+        ],
+        [
+          42
+        ],
+        [
+          41,
+          42
+        ],
+        [
+          43
+        ],
+        [
+          41,
+          43
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          41,
+          42,
+          43
+        ]
+      ],
+      "approved_fields": [
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-TQDM1-01",
+          "category": "structural",
+          "extractor": "list_length_bucket_v1",
+          "parameter_id": 41,
+          "schema_path": "items"
+        },
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-TQDM1-02",
+          "category": "structural",
+          "extractor": "integer_bucket_v1",
+          "parameter_id": 42,
+          "schema_path": "start"
+        },
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-TQDM1-03",
+          "category": "metadata_static",
+          "extractor": "registered_failure_v1",
+          "parameter_id": 43,
+          "schema_path": "exception_class"
+        }
+      ],
+      "forbidden_fields": [
+        "element_payload",
+        "raw_iterable_items",
+        "file_path",
+        "stdout_text"
+      ],
+      "operation_id": 401,
+      "profile_ref": "tenumerate_v1"
+    }
+  ],
+  "policy_format_version": 1,
+  "policy_id": "bugsinpy_tqdm_1_privacy_draft_v1",
+  "policy_version": "1.0",
+  "privacy_error_action": "drop_observation",
+  "source_build_registry_ref": "pilot:bugsinpy:bugsinpy_tqdm_1",
+  "srpd_id": "bugsinpy_tqdm_1_srpd",
+  "strict_default": "deny",
+  "unknown_field_action": "omit"
+}

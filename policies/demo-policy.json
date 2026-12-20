@@ -1,0 +1,154 @@
+{
+  "policy_format_version": 1,
+  "policy_id": "demo_orders_privacy_v1",
+  "policy_version": "1.0",
+  "app_id": "demo_orders",
+  "source_build_registry_ref": "local:demo_orders:v1",
+  "srpd_id": "demo_srpd",
+  "activation": "approved",
+  "strict_default": "deny",
+  "capture_mode": "structural_only",
+  "unknown_field_action": "omit",
+  "privacy_error_action": "drop_observation",
+  "limits": {
+    "spec_ref": "Doc09:EP-L07",
+    "protocol_ref": "Doc09:JSON-v1"
+  },
+  "operations": [
+    {
+      "operation_id": 12,
+      "profile_ref": "boundary_v1",
+      "approved_fields": [
+        {
+          "schema_path": "quantity",
+          "parameter_id": 4,
+          "category": "structural",
+          "extractor": "integer_bucket_v1",
+          "approval_ticket": "DEMO-APR-001"
+        },
+        {
+          "schema_path": "discount_cents",
+          "parameter_id": 6,
+          "category": "structural",
+          "extractor": "integer_bucket_v1",
+          "approval_ticket": "DEMO-APR-002"
+        },
+        {
+          "schema_path": "exception_class",
+          "parameter_id": 5,
+          "category": "metadata_static",
+          "extractor": "registered_failure_v1",
+          "approval_ticket": "DEMO-APR-003"
+        }
+      ],
+      "forbidden_fields": [
+        "customer_email",
+        "authorization",
+        "coupon_code",
+        "note"
+      ],
+      "allowed_feature_sets": [
+        [4],
+        [6],
+        [4, 6],
+        [5],
+        [4, 5],
+        [4, 5, 6]
+      ]
+    },
+    {
+      "operation_id": 13,
+      "profile_ref": "dependency_failure_v1",
+      "approved_fields": [
+        {
+          "schema_path": "quantity",
+          "parameter_id": 4,
+          "category": "structural",
+          "extractor": "integer_bucket_v1",
+          "approval_ticket": "DEMO-APR-004"
+        },
+        {
+          "schema_path": "inventory_outcome",
+          "parameter_id": 8,
+          "category": "dependency_status",
+          "extractor": "dependency_outcome_v1",
+          "approval_ticket": "DEMO-APR-005"
+        },
+        {
+          "schema_path": "exception_class",
+          "parameter_id": 5,
+          "category": "metadata_static",
+          "extractor": "registered_failure_v1",
+          "approval_ticket": "DEMO-APR-006"
+        }
+      ],
+      "forbidden_fields": [
+        "customer_email",
+        "authorization",
+        "shipping_address"
+      ],
+      "allowed_feature_sets": [
+        [4],
+        [8],
+        [4, 8],
+        [5],
+        [8, 5],
+        [4, 8, 5]
+      ]
+    },
+    {
+      "operation_id": 14,
+      "profile_ref": "state_dependent_v1",
+      "approved_fields": [
+        {
+          "schema_path": "include_region",
+          "parameter_id": 9,
+          "category": "structural",
+          "extractor": "boolean_category_v1",
+          "approval_ticket": "DEMO-APR-007"
+        },
+        {
+          "schema_path": "profile_row_state",
+          "parameter_id": 10,
+          "category": "state_fact",
+          "extractor": "state_fact_v1",
+          "approval_ticket": "DEMO-APR-008"
+        },
+        {
+          "schema_path": "region_is_null",
+          "parameter_id": 11,
+          "category": "state_fact",
+          "extractor": "state_fact_v1",
+          "approval_ticket": "DEMO-APR-009"
+        },
+        {
+          "schema_path": "exception_class",
+          "parameter_id": 5,
+          "category": "metadata_static",
+          "extractor": "registered_failure_v1",
+          "approval_ticket": "DEMO-APR-010"
+        }
+      ],
+      "forbidden_fields": [
+        "customer_id",
+        "customer_email",
+        "full_name",
+        "authorization"
+      ],
+      "allowed_feature_sets": [
+        [9],
+        [10],
+        [11],
+        [10, 11],
+        [9, 10],
+        [9, 11],
+        [9, 10, 11],
+        [5],
+        [10, 5],
+        [11, 5],
+        [10, 11, 5],
+        [9, 10, 11, 5]
+      ]
+    }
+  ]
+}

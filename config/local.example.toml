@@ -1,0 +1,12 @@
+# Fictional local development configuration example.
+# Copy outside Git or to gitignored btm.yaml. Never store credentials here.
+config_version = "1.0"
+mode = "local"
+app_id = "demo_orders"
+policy_version = "1.0"
+dictionary_id = "demo_srpd"
+runtime_dir = ".btm-state"
+spool_dir = ".btm-state/spool"
+capsules_dir = ".btm-state/capsules"
+reports_dir = ".btm-state/reports"
+allow_network = false

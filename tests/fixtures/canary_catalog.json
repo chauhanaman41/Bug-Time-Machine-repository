@@ -1,0 +1,17 @@
+{
+  "scope": "fictional_canaries_only_doc12_section_18_2",
+  "canaries": [
+    "fictional.person@example.invalid",
+    "btm_fake_tok_9f8e7d6c5b4a3210",
+    "+1-555-0199-8877",
+    "CUST-FICT-88442211",
+    "/home/fictional_operator/private_vault",
+    "SECRET_EXCEPTION_CANARY_ZETA_77",
+    "DEP_BODY_CANARY_OMEGA_42",
+    "DB_ROW_CANARY_DELTA_19",
+    "ENV_SECRET_CANARY_SIGMA_55",
+    "REPR_BOMB_CANARY_KAPPA_63",
+    "CANARY_UNICODE_caf\u00e9_9911",
+    "COMBO_REID_CANARY_THETA_28"
+  ]
+}

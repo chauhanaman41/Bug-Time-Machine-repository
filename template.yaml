@@ -1,0 +1,296 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Bug Time Machine M3 lean control-plane stack (2 Lambdas, 5 IAM routes, private S3/DDB/KMS/ECR)
+
+Parameters:
+  CursorSecretB64:
+    Type: String
+    NoEcho: true
+    MinLength: 24
+    Description: Out-of-band Base64-encoded 32-byte HMAC-SHA-256 secret for Query pagination cursors.
+  KeyAdminArn:
+    Type: String
+    MinLength: 20
+    Description: IAM principal ARN authorized to administer and schedule deletion of the KMS signing key.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures:
+      - x86_64
+    MemorySize: 256
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref IncidentTable
+        BUCKET_NAME: !Ref EvidenceBucket
+
+Resources:
+  BtmHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      Auth:
+        EnableIamAuthorizer: true
+        DefaultAuthorizer: AWS_IAM
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
+  EvidenceBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      VersioningConfiguration:
+        Status: Enabled
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireIncidents7Days
+            Status: Enabled
+            Prefix: incidents/
+            ExpirationInDays: 7
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 7
+          - Id: CleanExpiredDeleteMarkers
+            Status: Enabled
+            Prefix: incidents/
+            ExpiredObjectDeleteMarker: true
+
+  EvidenceBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref EvidenceBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenyInsecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource:
+              - !GetAtt EvidenceBucket.Arn
+              - !Sub '${EvidenceBucket.Arn}/*'
+            Condition:
+              Bool:
+                aws:SecureTransport: false
+
+  IncidentTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+        - AttributeName: GSI1PK
+          AttributeType: S
+        - AttributeName: GSI1SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      GlobalSecondaryIndexes:
+        - IndexName: GSI1
+          KeySchema:
+            - AttributeName: GSI1PK
+              KeyType: HASH
+            - AttributeName: GSI1SK
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      TimeToLiveSpecification:
+        AttributeName: expires_at
+        Enabled: true
+
+  SigningKey:
+    Type: AWS::KMS::Key
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      Description: BTM asymmetric P-256 policy-validation signing key
+      KeyUsage: SIGN_VERIFY
+      KeySpec: ECC_NIST_P256
+      PendingWindowInDays: 7
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: EnableAccountAdmin
+            Effect: Allow
+            Principal:
+              AWS: !Sub 'arn:${AWS::Partition}:iam::${AWS::AccountId}:root'
+            Action: 'kms:*'
+            Resource: '*'
+          - Sid: AllowKeyAdmin
+            Effect: Allow
+            Principal:
+              AWS: !Ref KeyAdminArn
+            Action:
+              - kms:Create*
+              - kms:Describe*
+              - kms:Enable*
+              - kms:List*
+              - kms:Put*
+              - kms:Update*
+              - kms:Revoke*
+              - kms:Disable*
+              - kms:Get*
+              - kms:Delete*
+              - kms:TagResource
+              - kms:UntagResource
+              - kms:ScheduleKeyDeletion
+              - kms:CancelKeyDeletion
+            Resource: '*'
+
+  AppImageRepository:
+    Type: AWS::ECR::Repository
+    Properties:
+      ImageTagMutability: IMMUTABLE
+      ImageScanningConfiguration:
+        ScanOnPush: true
+
+  IngestLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-ingest'
+      RetentionInDays: 7
+
+  QueryLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-query'
+      RetentionInDays: 7
+
+  IngestFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: IngestLogGroup
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-ingest'
+      CodeUri: .build/sam/ingest/
+      Handler: app.lambda_handler
+      PackageType: Zip
+      Timeout: 15
+      Environment:
+        Variables:
+          SIGNING_KEY_ARN: !GetAtt SigningKey.Arn
+          SIGNING_KEY_LABEL: btm_dev
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+              Resource: !GetAtt IncidentTable.Arn
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+                - dynamodb:UpdateItem
+              Resource: !GetAtt IncidentTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    - 'INCIDENT#*'
+            - Effect: Allow
+              Action:
+                - s3:PutObject
+                - s3:GetObject
+              Resource: !Sub '${EvidenceBucket.Arn}/incidents/*'
+            - Effect: Allow
+              Action:
+                - kms:Sign
+                - kms:GetPublicKey
+              Resource: !GetAtt SigningKey.Arn
+      Events:
+        CreateIncident:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BtmHttpApi
+            Path: /v1/incidents
+            Method: POST
+            PayloadFormatVersion: '2.0'
+        CreateReplayReport:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BtmHttpApi
+            Path: /v1/incidents/{id}/replays
+            Method: POST
+            PayloadFormatVersion: '2.0'
+
+  QueryFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: QueryLogGroup
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-query'
+      CodeUri: .build/sam/query/
+      Handler: app.lambda_handler
+      PackageType: Zip
+      Timeout: 10
+      Environment:
+        Variables:
+          CURSOR_SECRET_B64: !Ref CursorSecretB64
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:GetItem
+                - dynamodb:Query
+              Resource:
+                - !GetAtt IncidentTable.Arn
+                - !Sub '${IncidentTable.Arn}/index/GSI1'
+            - Effect: Allow
+              Action:
+                - s3:GetObject
+              Resource: !Sub '${EvidenceBucket.Arn}/incidents/*'
+      Events:
+        ListIncidents:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BtmHttpApi
+            Path: /v1/incidents
+            Method: GET
+            PayloadFormatVersion: '2.0'
+        GetIncident:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BtmHttpApi
+            Path: /v1/incidents/{id}
+            Method: GET
+            PayloadFormatVersion: '2.0'
+        GetCapsule:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref BtmHttpApi
+            Path: /v1/incidents/{id}/capsule
+            Method: GET
+            PayloadFormatVersion: '2.0'
+
+Outputs:
+  ApiEndpoint:
+    Description: IAM/SigV4 HTTP API base URL
+    Value: !Sub 'https://${BtmHttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+  EvidenceBucketName:
+    Description: Private versioned SSE-S3 evidence bucket name
+    Value: !Ref EvidenceBucket
+  IncidentTableName:
+    Description: DynamoDB single-table name
+    Value: !Ref IncidentTable
+  SigningKeyArn:
+    Description: Asymmetric KMS P-256 signing key ARN
+    Value: !GetAtt SigningKey.Arn
+  AppImageRepositoryUri:
+    Description: Private ECR repository URI
+    Value: !GetAtt AppImageRepository.RepositoryUri
+  IngestFunctionName:
+    Description: Ingest Lambda function name
+    Value: !Ref IngestFunction
+  QueryFunctionName:
+    Description: Query Lambda function name
+    Value: !Ref QueryFunction

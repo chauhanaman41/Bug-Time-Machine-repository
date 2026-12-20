@@ -1,0 +1,27 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /v1/incidents",
+  "rawPath": "/v1/incidents",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "requestContext": {
+    "requestId": "rq_local_ingest_01",
+    "http": {
+      "method": "POST",
+      "path": "/v1/incidents"
+    },
+    "authorizer": {
+      "iam": {
+        "userArn": "arn:aws:iam::000000000000:role/btm-local-uploader"
+      },
+      "btm_claims": {
+        "allowed_apps": ["demo_orders"],
+        "roles": ["uploader"]
+      }
+    }
+  },
+  "body": "{\"artifact_kind\":\"evidence\",\"build\":{\"app_id\":\"demo_orders\",\"dictionary_id\":\"demo_srpd\",\"dictionary_sha256\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"image_digest\":\"sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"platform\":\"linux/amd64\",\"policy_version\":\"1.0\",\"profile_id\":\"boundary_v1\",\"profile_version\":\"1.0\"},\"capsule_id\":\"00000000-0000-4000-8000-000000000002\",\"completeness\":{\"known_drops\":false,\"required\":[{\"ref\":\"input\",\"status\":\"observed\"},{\"ref\":\"failure\",\"status\":\"observed\"}],\"sequence_gaps_detected\":false,\"status\":\"complete\"},\"created_at\":\"2026-12-11T00:00:00Z\",\"failure\":{\"exception_code\":\"exc_arithmetic\",\"frame_ids\":[12,18],\"kind\":\"exception\",\"operation_id\":12,\"phase\":\"handler\"},\"features\":{\"dependency_calls\":[],\"environment\":[],\"input\":[[4,0,3]],\"state\":[]},\"incident_id\":\"00000000-0000-4000-8000-000000000001\",\"observations\":[{\"age_ms\":25,\"correlation_id\":\"11223344556677889900aabbccddeeff\",\"event_type\":1,\"features\":[[4,0,3]],\"operation_id\":12,\"producer_id\":7,\"sequence\":\"1\",\"source_epoch\":\"00112233445566778899aabbccddeeff\"},{\"age_ms\":0,\"correlation_id\":\"11223344556677889900aabbccddeeff\",\"event_type\":3,\"features\":[[5,0,1]],\"operation_id\":12,\"producer_id\":7,\"sequence\":\"2\",\"source_epoch\":\"00112233445566778899aabbccddeeff\"}],\"replay_requirements\":{\"isolation_class\":\"restricted_container\",\"profile_id\":\"boundary_v1\",\"requires_dependency_mocks\":false,\"requires_state_fixture\":false},\"schema_version\":\"1.0\"}",
+  "isBase64Encoded": false
+}

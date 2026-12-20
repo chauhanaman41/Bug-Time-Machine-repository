@@ -1,0 +1,78 @@
+{
+  "app_id": "bugsinpy_black_4",
+  "build_digest": "sha256:9999999999999999999999999999999999999999999999999999999999999999",
+  "codec_compatibility": [
+    "json-v1"
+  ],
+  "dictionary_id": "bugsinpy_black_4_srpd",
+  "dictionary_version": 1,
+  "event_rules": {
+    "1": {
+      "allow_empty_features": false,
+      "allow_zero_correlation": false,
+      "allow_zero_operation": false,
+      "event_type": 1
+    },
+    "2": {
+      "allow_empty_features": true,
+      "allow_zero_correlation": false,
+      "allow_zero_operation": false,
+      "event_type": 2
+    },
+    "3": {
+      "allow_empty_features": false,
+      "allow_zero_correlation": false,
+      "allow_zero_operation": false,
+      "event_type": 3
+    },
+    "7": {
+      "allow_empty_features": true,
+      "allow_zero_correlation": false,
+      "allow_zero_operation": false,
+      "event_type": 7
+    }
+  },
+  "operations": [
+    {
+      "id": 408,
+      "name": "empty_line_tracker_v1"
+    }
+  ],
+  "parameters": [
+    {
+      "codes": {
+        "0": "false",
+        "1": "true"
+      },
+      "freshness_ms": 60000,
+      "id": 59,
+      "name": "has_previous_line",
+      "privacy_category": "structural",
+      "semantic_type": "boolean",
+      "strategy_ref": "boolean_category_v1",
+      "unit": "flag"
+    },
+    {
+      "codes": {
+        "0": "unknown_exception",
+        "1": "exc_type_error",
+        "2": "exc_name_error",
+        "3": "exc_semantic_mismatch",
+        "4": "exc_rounding_mismatch",
+        "5": "exc_unicode_decode",
+        "6": "exc_attribute_error",
+        "7": "exc_empty_lines_mismatch"
+      },
+      "freshness_ms": 60000,
+      "id": 60,
+      "name": "exception_class",
+      "privacy_category": "metadata_static",
+      "semantic_type": "enum_code",
+      "strategy_ref": "registered_failure_v1",
+      "unit": "code"
+    }
+  ],
+  "policy_version": "1.0",
+  "profile_version": "1.0",
+  "schema_slot": 18
+}

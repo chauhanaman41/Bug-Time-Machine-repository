@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 168" width="640" height="168" role="img" aria-labelledby="title desc">
+<title id="title">Bug Time Machine</title>
+<desc id="desc">A turquoise rewind arrow circles a six-legged bug with a clock on its back. An amber incident point marks the timeline.</desc>
+<rect width="640" height="168" rx="26" fill="#0a1323"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#46e4d1" stroke-width="9" d="M45 58A55 55 0 1 1 40 104M45 34V59H70"/>
+<g stroke="#dff9ff" stroke-width="5">
+<path d="M82 64l-6-10m27 10 6-10M73 81 63 74m10 19H60m16 11-10 9m46-32 10-7m-10 19h13m-16 11 10 9"/>
+<rect x="74" y="64" width="37" height="48" rx="18"/>
+<path stroke="#ffba68" d="M92 77v13l9 5"/></g></g>
+<circle cx="39" cy="103" r="8" stroke="#0a1323" stroke-width="4" fill="#ffba68"/>
+<text x="177" y="84" fill="#f0f7ff" font-family="Segoe UI,DejaVu Sans,sans-serif" font-weight="700" font-size="43" letter-spacing="-1.5">Bug Time Machine</text>
+<g fill="#46e4d1" font-family="Consolas,monospace" font-size="14" letter-spacing="2.5"><text x="181" y="117">CAPTURE</text><text x="337" y="117">REPLAY</text><text x="481" y="117">VERIFY</text></g>
+<path stroke="#617895" stroke-width="2" d="M270 112h54m-63 0h3m151 0h55"/><circle cx="297" cy="112" r="4" fill="#ffba68"/><circle cx="443" cy="112" r="4" fill="#46e4d1"/>
+</svg>

@@ -1,0 +1,30 @@
+{
+  "version": "2.0",
+  "routeKey": "POST /v1/incidents/{id}/replays",
+  "rawPath": "/v1/incidents/00000000-0000-4000-8000-000000000001/replays",
+  "rawQueryString": "",
+  "headers": {
+    "content-type": "application/json"
+  },
+  "pathParameters": {
+    "id": "00000000-0000-4000-8000-000000000001"
+  },
+  "requestContext": {
+    "requestId": "rq_local_report_01",
+    "http": {
+      "method": "POST",
+      "path": "/v1/incidents/00000000-0000-4000-8000-000000000001/replays"
+    },
+    "authorizer": {
+      "iam": {
+        "userArn": "arn:aws:iam::000000000000:role/btm-local-reporter"
+      },
+      "btm_claims": {
+        "allowed_apps": ["demo_orders"],
+        "roles": ["reporter"]
+      }
+    }
+  },
+  "body": "{\"duration_ms\":1200,\"envelope_sha256\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"image_digest\":\"sha256:1111111111111111111111111111111111111111111111111111111111111111\",\"replay_id\":\"00000000-0000-4000-8000-000000000099\",\"result\":\"same_failure_verified\",\"successful_runs\":5,\"total_runs\":5,\"verification_method\":\"registered_predicate\"}",
+  "isBase64Encoded": false
+}

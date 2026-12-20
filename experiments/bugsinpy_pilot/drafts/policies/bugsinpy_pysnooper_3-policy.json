@@ -1,0 +1,57 @@
+{
+  "activation": "draft",
+  "app_id": "bugsinpy_pysnooper_3",
+  "capture_mode": "structural_only",
+  "limits": {
+    "protocol_ref": "Doc09:JSON-v1",
+    "spec_ref": "Doc09:EP-L07"
+  },
+  "operations": [
+    {
+      "allowed_feature_sets": [
+        [
+          53
+        ],
+        [
+          54
+        ],
+        [
+          53,
+          54
+        ]
+      ],
+      "approved_fields": [
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-PYSN3-01",
+          "category": "public_enum",
+          "extractor": "public_enum_v1",
+          "parameter_id": 53,
+          "schema_path": "output_kind"
+        },
+        {
+          "approval_ticket": "PILOT-REVIEW-PENDING-PYSN3-02",
+          "category": "metadata_static",
+          "extractor": "registered_failure_v1",
+          "parameter_id": 54,
+          "schema_path": "exception_class"
+        }
+      ],
+      "forbidden_fields": [
+        "file_path",
+        "trace_content",
+        "local_variables",
+        "source_lines"
+      ],
+      "operation_id": 405,
+      "profile_ref": "get_write_fn_v1"
+    }
+  ],
+  "policy_format_version": 1,
+  "policy_id": "bugsinpy_pysnooper_3_privacy_draft_v1",
+  "policy_version": "1.0",
+  "privacy_error_action": "drop_observation",
+  "source_build_registry_ref": "pilot:bugsinpy:bugsinpy_pysnooper_3",
+  "srpd_id": "bugsinpy_pysnooper_3_srpd",
+  "strict_default": "deny",
+  "unknown_field_action": "omit"
+}

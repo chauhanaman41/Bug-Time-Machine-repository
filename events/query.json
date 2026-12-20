@@ -1,0 +1,28 @@
+{
+  "version": "2.0",
+  "routeKey": "GET /v1/incidents",
+  "rawPath": "/v1/incidents",
+  "rawQueryString": "app_id=demo_orders&limit=20",
+  "headers": {},
+  "queryStringParameters": {
+    "app_id": "demo_orders",
+    "limit": "20"
+  },
+  "requestContext": {
+    "requestId": "rq_local_query_01",
+    "http": {
+      "method": "GET",
+      "path": "/v1/incidents"
+    },
+    "authorizer": {
+      "iam": {
+        "userArn": "arn:aws:iam::000000000000:role/btm-local-reader"
+      },
+      "btm_claims": {
+        "allowed_apps": ["demo_orders"],
+        "roles": ["reader"]
+      }
+    }
+  },
+  "isBase64Encoded": false
+}
