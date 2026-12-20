@@ -25,7 +25,7 @@ from botocore.awsrequest import AWSRequest
 from btm.capsule import parse_signed_capsule
 from btm.contracts.common import AttestationAuthority, format_utc_whole_second
 from btm.integrity import sha256_hex
-from btm.parameter_dictionary import DEMO_IMAGE_DIGEST, build_demo_srpd, dictionary_sha256
+from btm.parameter_dictionary import build_demo_srpd, dictionary_sha256
 from btm.strict_json import canonical_json_bytes
 
 pytestmark = pytest.mark.aws_live
@@ -81,7 +81,7 @@ def _make_submission(inc_id: str, cap_id: str, srpd_sha: str) -> tuple[bytes, st
         "created_at": now_str,
         "build": {
             "app_id": "demo_orders",
-            "image_digest": DEMO_IMAGE_DIGEST,
+            "image_digest": _req_env("BTM_LIVE_IMAGE_DIGEST"),
             "platform": "linux/amd64",
             "policy_version": "1.0",
             "dictionary_id": "demo_srpd",
@@ -149,7 +149,7 @@ def _make_replay_report(replay_id: str, env_sha: str) -> bytes:
         {
             "replay_id": replay_id,
             "envelope_sha256": env_sha,
-            "image_digest": DEMO_IMAGE_DIGEST,
+            "image_digest": _req_env("BTM_LIVE_IMAGE_DIGEST"),
             "result": "same_failure_verified",
             "successful_runs": 5,
             "total_runs": 5,

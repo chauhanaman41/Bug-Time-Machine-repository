@@ -6,6 +6,8 @@ Use this guide from the project root. The first section works today. All later c
 
 ## Available now
 
+For Linux product testing, follow the [paired accuracy protocol](evidence/accuracy-review.md). The cached historical runner requires 16 prebuilt pilot images. It runs separately from the demo and offline unit suite.
+
 Python 3.10+ with the standard library is sufficient for the terminal. Git is optional for revision comparison. Prefer Windows Terminal or a POSIX terminal with ANSI support. The product runtime target remains Python 3.12 on Linux amd64.
 
 ```text

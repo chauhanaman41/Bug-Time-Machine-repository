@@ -108,12 +108,15 @@ def _export_requirements(dst: Path, *, extras: tuple[str, ...]) -> None:
 
 
 def stage_all(build_root: Path = BUILD_ROOT, *, with_requirements: bool = False) -> None:
-    if build_root.exists():
-        shutil.rmtree(build_root)
-
     ingest_dir = build_root / "sam" / "ingest"
     query_dir = build_root / "sam" / "query"
     image_dir = build_root / "image-context"
+    # Leave benchmark receipts and caches alongside the staged artifacts intact.
+    for directory in (ingest_dir, query_dir, image_dir):
+        if directory.resolve() != build_root.resolve() / directory.relative_to(build_root):
+            raise ValueError("Unexpected staging directory link")
+        if directory.exists():
+            shutil.rmtree(directory)
 
     _copy_subset(SRC_BTM, ingest_dir / "btm", SHARED_CLOUD_BTM + INGEST_EXTRA)
     shutil.copy2(ROOT / "cloud" / "ingest" / "app.py", ingest_dir / "app.py")

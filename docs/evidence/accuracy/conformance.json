@@ -1,0 +1,129 @@
+{
+  "image": "btm-demo@sha256:f2acfaecd919681a3c91f539251b81b03b2c56a468adad7bc5598a33e7b49719",
+  "seed": 6946444717013636092,
+  "projects": {
+    "orjson": {
+      "total": 281,
+      "sample": 95,
+      "sample_mismatches": 0,
+      "diverse_size": 95,
+      "diverse_mismatches": 0,
+      "full_mismatches": 0,
+      "errors": 0,
+      "stable": true,
+      "rejected_valid": 0,
+      "accepted_invalid": 0,
+      "case_ids": [],
+      "all": {
+        "tp": 0,
+        "fp": 0,
+        "missed": 0,
+        "abstained": 16
+      },
+      "random": {
+        "tp": 0,
+        "fp": 0,
+        "missed": 0,
+        "abstained": 7
+      }
+    },
+    "ujson": {
+      "total": 281,
+      "sample": 95,
+      "sample_mismatches": 7,
+      "diverse_size": 95,
+      "diverse_mismatches": 4,
+      "full_mismatches": 16,
+      "errors": 0,
+      "stable": true,
+      "rejected_valid": 0,
+      "accepted_invalid": 16,
+      "case_ids": [
+        "n_number_2.e3.json",
+        "n_number_infinity.json",
+        "n_string_unescaped_tab.json",
+        "n_number_2.e-3.json",
+        "n_number_with_leading_zero.json",
+        "n_array_just_minus.json",
+        "n_number_neg_int_starting_with_zero.json",
+        "n_number_2.e+3.json",
+        "n_number_-01.json",
+        "n_number_NaN.json",
+        "n_string_unescaped_newline.json",
+        "n_number_minus_infinity.json",
+        "n_number_0.e1.json",
+        "n_number_-2..json",
+        "n_number_real_without_fractional_part.json",
+        "n_number_neg_real_without_int_part.json"
+      ],
+      "all": {
+        "tp": 16,
+        "fp": 0,
+        "missed": 0,
+        "abstained": 0
+      },
+      "random": {
+        "tp": 7,
+        "fp": 0,
+        "missed": 0,
+        "abstained": 0
+      }
+    },
+    "simplejson": {
+      "total": 281,
+      "sample": 95,
+      "sample_mismatches": 0,
+      "diverse_size": 95,
+      "diverse_mismatches": 0,
+      "full_mismatches": 0,
+      "errors": 0,
+      "stable": true,
+      "rejected_valid": 0,
+      "accepted_invalid": 0,
+      "case_ids": [],
+      "all": {
+        "tp": 0,
+        "fp": 0,
+        "missed": 0,
+        "abstained": 16
+      },
+      "random": {
+        "tp": 0,
+        "fp": 0,
+        "missed": 0,
+        "abstained": 7
+      }
+    },
+    "rapidjson": {
+      "total": 281,
+      "sample": 95,
+      "sample_mismatches": 1,
+      "diverse_size": 95,
+      "diverse_mismatches": 2,
+      "full_mismatches": 5,
+      "errors": 0,
+      "stable": true,
+      "rejected_valid": 0,
+      "accepted_invalid": 5,
+      "case_ids": [
+        "n_number_infinity.json",
+        "n_number_-NaN.json",
+        "n_number_Inf.json",
+        "n_number_NaN.json",
+        "n_number_minus_infinity.json"
+      ],
+      "all": {
+        "tp": 5,
+        "fp": 0,
+        "missed": 0,
+        "abstained": 0
+      },
+      "random": {
+        "tp": 1,
+        "fp": 0,
+        "missed": 0,
+        "abstained": 0
+      }
+    }
+  }
+}

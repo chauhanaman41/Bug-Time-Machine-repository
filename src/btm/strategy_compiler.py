@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any
 
 from btm.contracts.common import FeatureStatus
@@ -200,12 +201,45 @@ def _build_feature_map(
     return out
 
 
+@lru_cache(maxsize=64)
+def _periodic_probes(
+    lo: int, hi: int, covered: frozenset[int], previous: bool
+) -> tuple[int, ...]:
+    """Cover distinct periods in a small positive integer domain before random draws."""
+    if not previous and hi - lo < 95:
+        return tuple(x for x in range(lo, hi + 1) if x not in covered)
+    if lo < 0 or hi > 10000 or hi-lo < 5:
+        return ()
+    # Count periods above half the maximum too. Each has one possible
+    # witness. Stop at singleton gains so Hypothesis can use spare slots.
+    factors: dict[int, set[int]] = {}
+    for period in range(2, (hi // 2 if previous else hi) + 1):
+        if any(n and n % period == 0 for n in covered):
+            continue
+        for x in range(max(period, (lo+period-1)//period*period), hi+1, period):
+            factors.setdefault(x,set()).add(period)
+    result: list[int] = []
+    for _ in range(32 if previous else 91):
+        if not factors:
+            break
+        best = max(factors, key=lambda x:(len(factors[x]),x))
+        included = factors.pop(best)
+        if len(included) < (1 if previous else 2):
+            break
+        result.append(best)
+        for remaining in factors.values():
+            remaining.difference_update(included)
+    return tuple(result)
+
+
 def compile_strategy(
     *,
     mode: str,
     public_contract: PublicOperationContract,
     approved_features: list[list[int]] | tuple[tuple[int, int, int], ...] = (),
     static_hint_boundaries: tuple[dict[str, Any], ...] = (),
+    enhanced: bool = True,
+    previous: bool = False,
 ) -> CompiledStrategy:
     """Compile bounded Hypothesis strategy for Mode B (schema), Z (static hints), or C (evidence).
 
@@ -279,13 +313,48 @@ def compile_strategy(
                     if cand not in boundaries:
                         boundaries.append(cand)
 
+    boundaries = boundaries[:16]
+    if enhanced and len(public_contract.fields)==1:
+        field = public_contract.fields[0]
+        if field.field_type=="int" and field.required and not field.nullable:
+            values = seed_values[field.name]
+            covered = {c[field.name] for c in boundaries if type(c.get(field.name)) is int}
+            boundaries.extend({field.name:x} for x in _periodic_probes(min(values), max(values), frozenset(covered), previous))
+            boundaries = boundaries[:95]
+    elif enhanced and len(required_strats)>=2:
+        # Try equal and adjacent values without crossing either field's approved bounds.
+        ints = [f.name for f in public_contract.fields if f.required and not f.nullable and f.field_type=="int"]
+        for a,b in zip(ints,ints[1:]):
+            low = max(min(seed_values[a]),min(seed_values[b]))
+            high = min(max(seed_values[a]),max(seed_values[b]))
+            if low>high:
+                continue
+            for x in (low,high,(low+high)//2):
+                for y in (x,x-1,x+1):
+                    if min(seed_values[b])<=y<=max(seed_values[b]):
+                        pair = {**boundaries[0],a:x,b:y}
+                        if pair not in boundaries and len(boundaries)<32:
+                            boundaries.append(pair)
+        if not previous:
+            # Complement single-field probes with bounded two-field corners.
+            from itertools import combinations
+
+            base = {k: seed_values[k][0] for k in required_strats}
+            varying = [k for k in base if len(seed_values[k]) > 1]
+            for left, right in combinations(varying[:16], 2):
+                if len(boundaries) >= 48:
+                    break
+                pair = {**base, left: seed_values[left][-1], right: seed_values[right][-1]}
+                if pair not in boundaries:
+                    boundaries.append(pair)
     dict_strat = st.fixed_dictionaries(required_strats, optional=optional_strats)
     return CompiledStrategy(
         mode=mode,
         profile_id=public_contract.profile_id,
         operation_id=public_contract.operation_id,
         strategy=dict_strat,
-        boundary_candidates=tuple(boundaries[:16]),
+        boundary_candidates=tuple(boundaries),
+        compiler_version=("1.1" if previous else "1.2") if enhanced else "1.0",
     )
 
 

@@ -1,0 +1,40 @@
+{
+  "seed": 14666388134950511705,
+  "wheels": {
+    "msgspec": {
+      "url": "https://files.pythonhosted.org/packages/59/7a/910a8ff19a5e759f6775eb9efc3b27c509d8c3705f142ab18b9ef3ae0c48/msgspec-0.23.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c08f294663135183bd633efd843645687285a445054a876c37506d4e9de7d80b",
+      "version": "0.23.0"
+    },
+    "pysimdjson": {
+      "url": "https://files.pythonhosted.org/packages/0a/07/b69c87b4f7b138eca418ecbf3764364e4b678b46b7e8907e75186fff59f8/pysimdjson-8.0.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "05384bdaa4346156ced8e793f22f29c518d1b39c3e0e9961218aa2ffff0ccf7d",
+      "version": "8.0.0"
+    },
+    "cysimdjson": {
+      "url": "https://files.pythonhosted.org/packages/99/93/d5e3c1ea7d57f20ba133f793f6ed2bdf8f65f2db94ad85fcca8f2dcda7aa/cysimdjson-26.27-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "14b60391b87281337deb3477c0659c9c2f5930964de2b50a4245437e6f404bc3",
+      "version": "26.27"
+    },
+    "yyjson": {
+      "url": "https://files.pythonhosted.org/packages/a8/09/35754204f3aabe942ff74244195e65064493b07d87340400ede524b01e4d/yyjson-4.0.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "d3c63e82075a7cdf125f4c8a59dd0f9befae4d3dbc5a709bf2c71e9ba98774cf",
+      "version": "4.0.6"
+    },
+    "jiter": {
+      "url": "https://files.pythonhosted.org/packages/3d/c8/0ba82c5042dfdf1188819646dacfd8303adc17aab056076329727fba6422/jiter-0.21.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "3fcc29e0ed1e29888b5309ff1e36fa93214b3192dd6cc618bdc345057f198b85",
+      "version": "0.21.0"
+    },
+    "ijson": {
+      "url": "https://files.pythonhosted.org/packages/3d/43/2d8abf1ff74ed9a0372021e61e9fc660f850e0cde9aced66ca1b97da77b0/ijson-3.6.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "c14d568d31a322e8ed7e9735f6e355608a23cc6ff4b5da843515089dae4cbf5f",
+      "version": "3.6.0"
+    },
+    "json-parser": {
+      "url": "https://files.pythonhosted.org/packages/10/48/f4ae13abccddfa5eadb7332477f5a971cfd46f61bbeebbb7394a1bbf8460/json_parser-1.2.0-py3-none-any.whl",
+      "sha256": "cba9a2da5c7514f485a408b05ad5272ba4d35db1a0188122163e6a0551d4ecfd",
+      "version": "1.2.0"
+    }
+  }
+}

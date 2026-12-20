@@ -51,3 +51,7 @@ core.[0-9]*
 /replay-output/
 /benchmark-output/
 .DS_Store
+node_modules/
+web/public/doc-content/
+web/src/data/docs-index.json
+*.local

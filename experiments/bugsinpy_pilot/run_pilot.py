@@ -230,6 +230,9 @@ def _extract_oci_digests(tag: str) -> dict[str, str]:
         }
 
 
+_PINNED: dict[str, str] = {}
+
+
 class _DockerWorkerSession:
     def __init__(self, image_ref: str, case_id: str, extra_env: tuple[str, ...] = ()) -> None:
         self.image_ref = image_ref
@@ -239,7 +242,7 @@ class _DockerWorkerSession:
 
     def __enter__(self) -> "_DockerWorkerSession":
         cmd = [
-            "docker", "run", "--rm", "-i",
+            "docker", "run", "--rm", "-i", "--pull=never", "--pids-limit", "64", "--memory", "256m", "--cpus", "1",
             "--network", "none",
             "--read-only",
             "--tmpfs", "/tmp:rw,noexec,nosuid,size=16m",
@@ -250,7 +253,7 @@ class _DockerWorkerSession:
         ]
         for kv in self.extra_env:
             cmd.extend(["-e", kv])
-        cmd.append(self.image_ref)
+        cmd.append(_PINNED[self.image_ref])
         self.proc = subprocess.Popen(
             cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
         )
@@ -260,6 +263,10 @@ class _DockerWorkerSession:
         assert self.proc and self.proc.stdin and self.proc.stdout
         self.proc.stdin.write(json.dumps(payload) + "\n")
         self.proc.stdin.flush()
+        import select
+        if not select.select([self.proc.stdout],[],[],5)[0]:
+            self.proc.kill()
+            raise TimeoutError("Pilot worker response timeout")
         line = self.proc.stdout.readline()
         if not line:
             err = self.proc.stderr.read() if self.proc.stderr else ""
@@ -290,7 +297,7 @@ class _DockerWorkerSession:
 
 
 def _build_image(tag: str, target_dir: str, base_image: str, extra_pkgs: str) -> dict[str, str]:
-    if "--cached-tqdm9" in sys.argv:
+    if "--cached-tqdm9" in sys.argv or "--cached-all" in sys.argv:
         return _extract_oci_digests(tag)
     ctx_parent = ROOT / ".build" / "bugsinpy-ctx"
     ctx_parent.mkdir(parents=True, exist_ok=True)
@@ -335,6 +342,12 @@ def main() -> int:
         "cases": [],
         "modes": {},
         "ambiguity": {},
+        "seed": 20261219,
+        "draft_only": True,
+        "sources": {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in [Path(__file__).resolve(),ROOT/"experiments/bugsinpy_pilot/worker_harness.py",
+                              ROOT/"src/btm/strategy_compiler.py",ROOT/"src/btm/reconstruction.py",
+                              ROOT/"src/btm/verification.py",*sorted(DRAFTS_ROOT.rglob("*.json"))]},
     }
 
     built: dict[str, tuple[dict[str, str], dict[str, str]]] = {}
@@ -360,6 +373,8 @@ def main() -> int:
         b_dig = _build_image(b_tag, c.target_buggy_dir, c.base_image, c.extra_pkgs)
         f_dig = _build_image(f_tag, c.target_fixed_dir, c.base_image, c.extra_pkgs)
         built[c.app_id] = (b_dig, f_dig)
+        _PINNED[b_tag] = "btm-bugsinpy@" + b_dig["index_or_top_digest"]
+        _PINNED[f_tag] = "btm-bugsinpy@" + f_dig["index_or_top_digest"]
 
         with _DockerWorkerSession(b_tag, c.app_id, c.extra_env) as wb:
             iso = wb.call({"op": "probe"})
@@ -481,12 +496,18 @@ def main() -> int:
                     if verified:
                         with _DockerWorkerSession(f_tag, c.app_id, c.extra_env) as wf:
                             fixed_cleared = wf.evaluate(cand).app_outcome == AppOutcome.OK
-            ok = verified and fixed_cleared
+            controls = next(row for row in results["cases"] if row["app_id"]==c.app_id)
+            clean = (controls["buggy_witness_oracle_pass"] is False and
+                     all(controls[k] is True for k in ("buggy_clean_oracle_pass","fixed_witness_oracle_pass","fixed_clean_oracle_pass")))
+            ok = verified and fixed_cleared and clean
             if ok:
                 passed += 1
             per_case.append(
                 {
                     "app_id": c.app_id, "verified_on_buggy": verified, "cleared_on_fixed": fixed_cleared,
+                    "controls":clean,"found":cand is not None,
+                    "matches":ver.matching_runs if cand is not None else 0,
+                    "fresh":ver.fresh_worker_used if cand is not None else False,
                     "passed": ok, "attempts": ledger.executions_used, "stop_reason": search.stop_reason,
                 }
             )
@@ -534,6 +555,8 @@ def main() -> int:
     }
 
     out_path = ROOT / ".build" / "bugsinpy-pilot-results.json"
+    if "--cached-all" in sys.argv:
+        out_path = out_path.with_name("accuracy-pilot.json")
     if "--cached-tqdm9" in sys.argv:
         results["scope"] = "local cached tqdm9 follow-up"
         out_path = out_path.with_name("tqdm9-review.json")

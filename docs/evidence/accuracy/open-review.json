@@ -1,0 +1,381 @@
+{
+  "scenario_count": 12,
+  "modes": {
+    "B": {
+      "passed": 12,
+      "total": 12,
+      "wilson_95": [
+        0.7575,
+        1.0
+      ],
+      "cases": [
+        {
+          "scenario_id": "int_zero_div",
+          "family": "integer_boundary",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "int_negative_underflow",
+          "family": "negative_boundary",
+          "verified": true,
+          "attempts": 13,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "str_empty_index",
+          "family": "string_empty",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "str_long_overflow",
+          "family": "string_length",
+          "verified": true,
+          "attempts": 11,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "array_empty_avg",
+          "family": "array_empty",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "array_batch_limit",
+          "family": "array_cardinality",
+          "verified": true,
+          "attempts": 7,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "nullable_deref",
+          "family": "nullability",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "enum_legacy_unhandled",
+          "family": "enum_branch",
+          "verified": true,
+          "attempts": 8,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "flag_pair_conflict",
+          "family": "boolean_interaction",
+          "verified": true,
+          "attempts": 8,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "dep_sequence_retry_timeout",
+          "family": "dependency_sequence",
+          "verified": true,
+          "attempts": 7,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "novel_unmapped_exception",
+          "family": "unknown_novel_bug",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "state_null_vs_missing",
+          "family": "state_null_column",
+          "verified": true,
+          "attempts": 7,
+          "stop_reason": "matched"
+        }
+      ]
+    },
+    "Z": {
+      "passed": 12,
+      "total": 12,
+      "wilson_95": [
+        0.7575,
+        1.0
+      ],
+      "cases": [
+        {
+          "scenario_id": "int_zero_div",
+          "family": "integer_boundary",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "int_negative_underflow",
+          "family": "negative_boundary",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "str_empty_index",
+          "family": "string_empty",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "str_long_overflow",
+          "family": "string_length",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "array_empty_avg",
+          "family": "array_empty",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "array_batch_limit",
+          "family": "array_cardinality",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "nullable_deref",
+          "family": "nullability",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "enum_legacy_unhandled",
+          "family": "enum_branch",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "flag_pair_conflict",
+          "family": "boolean_interaction",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "dep_sequence_retry_timeout",
+          "family": "dependency_sequence",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "novel_unmapped_exception",
+          "family": "unknown_novel_bug",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "state_null_vs_missing",
+          "family": "state_null_column",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        }
+      ]
+    },
+    "C": {
+      "passed": 12,
+      "total": 12,
+      "wilson_95": [
+        0.7575,
+        1.0
+      ],
+      "cases": [
+        {
+          "scenario_id": "int_zero_div",
+          "family": "integer_boundary",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "int_negative_underflow",
+          "family": "negative_boundary",
+          "verified": true,
+          "attempts": 13,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "str_empty_index",
+          "family": "string_empty",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "str_long_overflow",
+          "family": "string_length",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "array_empty_avg",
+          "family": "array_empty",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "array_batch_limit",
+          "family": "array_cardinality",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "nullable_deref",
+          "family": "nullability",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "enum_legacy_unhandled",
+          "family": "enum_branch",
+          "verified": true,
+          "attempts": 8,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "flag_pair_conflict",
+          "family": "boolean_interaction",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "dep_sequence_retry_timeout",
+          "family": "dependency_sequence",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "novel_unmapped_exception",
+          "family": "unknown_novel_bug",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "state_null_vs_missing",
+          "family": "state_null_column",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        }
+      ]
+    },
+    "D": {
+      "passed": 12,
+      "total": 12,
+      "wilson_95": [
+        0.7575,
+        1.0
+      ],
+      "cases": [
+        {
+          "scenario_id": "int_zero_div",
+          "family": "integer_boundary",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "int_negative_underflow",
+          "family": "negative_boundary",
+          "verified": true,
+          "attempts": 16,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "str_empty_index",
+          "family": "string_empty",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "str_long_overflow",
+          "family": "string_length",
+          "verified": true,
+          "attempts": 9,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "array_empty_avg",
+          "family": "array_empty",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "array_batch_limit",
+          "family": "array_cardinality",
+          "verified": true,
+          "attempts": 9,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "nullable_deref",
+          "family": "nullability",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "enum_legacy_unhandled",
+          "family": "enum_branch",
+          "verified": true,
+          "attempts": 11,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "flag_pair_conflict",
+          "family": "boolean_interaction",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "dep_sequence_retry_timeout",
+          "family": "dependency_sequence",
+          "verified": true,
+          "attempts": 7,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "novel_unmapped_exception",
+          "family": "unknown_novel_bug",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "scenario_id": "state_null_vs_missing",
+          "family": "state_null_column",
+          "verified": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        }
+      ]
+    }
+  }
+}

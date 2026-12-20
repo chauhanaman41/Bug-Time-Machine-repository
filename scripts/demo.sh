@@ -10,6 +10,8 @@ case "${1:-ui}" in
        exec "${run[@]}" python -m btm.cli --local-demo "$@" ;;
   accuracy) shift
             exec "${run[@]}" python -m experiments.holdout "$@" ;;
+  conformance) shift; exec "${run[@]}" python -m experiments.unseen "$@" ;;
+  capture-check) exec "${run[@]}" python -m experiments.capture_accuracy ;;
   build)
     # Stage into a new empty directory. Preserve other benchmark and build outputs.
     scratch=$(mktemp -d)
@@ -19,5 +21,5 @@ case "${1:-ui}" in
     [[ "$ref" == *@sha256:* ]] || { echo "Docker did not provide an immutable repository digest."; exit 1; }
     printf 'For this image, run before enrollment in each shell:\nexport BTM_DEMO_IMAGE_REF=%q\n' "$ref"
     ;;
-  *) echo "Use bash scripts/demo.sh [ui|cli|accuracy|build]"; exit 2 ;;
+  *) echo "Use bash scripts/demo.sh [ui|cli|accuracy|conformance|capture-check|build]"; exit 2 ;;
 esac

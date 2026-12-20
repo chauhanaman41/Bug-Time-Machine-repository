@@ -1,0 +1,566 @@
+[
+  {
+    "seed": 1377918365,
+    "scores": {
+      "B": {
+        "attempts": 2029,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 17,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 0,
+        "multiple": 5
+      },
+      "C": {
+        "attempts": 2001,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 18,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 1,
+        "multiple": 5
+      },
+      "B_previous": {
+        "attempts": 2082,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 16,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 1,
+        "multiple": 3
+      },
+      "C_previous": {
+        "attempts": 1955,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 18,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 1,
+        "multiple": 5
+      }
+    },
+    "pairs": {
+      "B": {
+        "tie": 31,
+        "loss": 2,
+        "gain": 3
+      },
+      "C": {
+        "tie": 32,
+        "gain": 2,
+        "loss": 2
+      }
+    }
+  },
+  {
+    "seed": 941257,
+    "scores": {
+      "B": {
+        "attempts": 1662,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 21,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 2,
+        "multiple": 7
+      },
+      "C": {
+        "attempts": 1694,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 22,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 3,
+        "multiple": 7
+      },
+      "B_previous": {
+        "attempts": 1760,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 19,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 2,
+        "multiple": 5
+      },
+      "C_previous": {
+        "attempts": 1717,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 21,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 4,
+        "multiple": 5
+      }
+    },
+    "pairs": {
+      "B": {
+        "tie": 34,
+        "gain": 2
+      },
+      "C": {
+        "tie": 33,
+        "loss": 1,
+        "gain": 2
+      }
+    }
+  },
+  {
+    "seed": 812392,
+    "scores": {
+      "B": {
+        "attempts": 1945,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 20,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 2,
+        "multiple": 6
+      },
+      "C": {
+        "attempts": 1869,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 22,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 4,
+        "multiple": 6
+      },
+      "B_previous": {
+        "attempts": 1976,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 17,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 2,
+        "multiple": 3
+      },
+      "C_previous": {
+        "attempts": 1949,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 17,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 2,
+        "multiple": 3
+      }
+    },
+    "pairs": {
+      "B": {
+        "tie": 31,
+        "loss": 1,
+        "gain": 4
+      },
+      "C": {
+        "tie": 31,
+        "gain": 5
+      }
+    }
+  },
+  {
+    "seed": 681121,
+    "scores": {
+      "B": {
+        "attempts": 1988,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 18,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 1,
+        "multiple": 5
+      },
+      "C": {
+        "attempts": 1894,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 20,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 3,
+        "multiple": 5
+      },
+      "B_previous": {
+        "attempts": 2048,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 15,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 0,
+        "multiple": 3
+      },
+      "C_previous": {
+        "attempts": 1960,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 18,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 2,
+        "multiple": 4
+      }
+    },
+    "pairs": {
+      "B": {
+        "tie": 33,
+        "gain": 3
+      },
+      "C": {
+        "tie": 34,
+        "gain": 2
+      }
+    }
+  },
+  {
+    "seed": 1049301,
+    "scores": {
+      "B": {
+        "attempts": 2030,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 17,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 0,
+        "multiple": 5
+      },
+      "C": {
+        "attempts": 1795,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 21,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 4,
+        "multiple": 5
+      },
+      "B_previous": {
+        "attempts": 2016,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 16,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 0,
+        "multiple": 4
+      },
+      "C_previous": {
+        "attempts": 1768,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 21,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 5,
+        "multiple": 4
+      }
+    },
+    "pairs": {
+      "B": {
+        "tie": 35,
+        "gain": 1
+      },
+      "C": {
+        "tie": 32,
+        "loss": 2,
+        "gain": 2
+      }
+    }
+  },
+  {
+    "seed": 41830401,
+    "scores": {
+      "B": {
+        "attempts": 1772,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 20,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 2,
+        "multiple": 6
+      },
+      "C": {
+        "attempts": 1660,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 23,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 5,
+        "multiple": 6
+      },
+      "B_previous": {
+        "attempts": 1760,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 21,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 3,
+        "multiple": 6
+      },
+      "C_previous": {
+        "attempts": 1781,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 21,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 3,
+        "multiple": 6
+      }
+    },
+    "pairs": {
+      "B": {
+        "tie": 33,
+        "loss": 2,
+        "gain": 1
+      },
+      "C": {
+        "tie": 32,
+        "gain": 3,
+        "loss": 1
+      }
+    }
+  },
+  {
+    "seed": 2218333977,
+    "scores": {
+      "B": {
+        "attempts": 2037,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 16,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 0,
+        "multiple": 4
+      },
+      "C": {
+        "attempts": 1940,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 18,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 2,
+        "multiple": 4
+      },
+      "B_previous": {
+        "attempts": 2045,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 16,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 0,
+        "multiple": 4
+      },
+      "C_previous": {
+        "attempts": 1963,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 18,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 3,
+        "multiple": 3
+      }
+    },
+    "pairs": {
+      "B": {
+        "tie": 34,
+        "loss": 1,
+        "gain": 1
+      },
+      "C": {
+        "tie": 34,
+        "loss": 1,
+        "gain": 1
+      }
+    }
+  },
+  {
+    "seed": 921537464,
+    "scores": {
+      "B": {
+        "attempts": 2039,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 17,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 2,
+        "multiple": 3
+      },
+      "C": {
+        "attempts": 1995,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 20,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 5,
+        "multiple": 3
+      },
+      "B_previous": {
+        "attempts": 1948,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 19,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 4,
+        "multiple": 3
+      },
+      "C_previous": {
+        "attempts": 1807,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 20,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 4,
+        "multiple": 4
+      }
+    },
+    "pairs": {
+      "B": {
+        "tie": 30,
+        "gain": 2,
+        "loss": 4
+      },
+      "C": {
+        "tie": 32,
+        "gain": 2,
+        "loss": 2
+      }
+    }
+  },
+  {
+    "seed": 1610836898,
+    "scores": {
+      "B": {
+        "attempts": 1744,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 21,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 1,
+        "multiple": 8
+      },
+      "C": {
+        "attempts": 1876,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 22,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 2,
+        "multiple": 8
+      },
+      "B_previous": {
+        "attempts": 1776,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 19,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 1,
+        "multiple": 6
+      },
+      "C_previous": {
+        "attempts": 1731,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 19,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 1,
+        "multiple": 6
+      }
+    },
+    "pairs": {
+      "B": {
+        "tie": 32,
+        "gain": 3,
+        "loss": 1
+      },
+      "C": {
+        "tie": 33,
+        "gain": 3
+      }
+    }
+  },
+  {
+    "seed": 1081515630,
+    "scores": {
+      "B": {
+        "attempts": 1776,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 20,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 3,
+        "multiple": 5
+      },
+      "C": {
+        "attempts": 1773,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 20,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 3,
+        "multiple": 5
+      },
+      "B_previous": {
+        "attempts": 1674,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 21,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 5,
+        "multiple": 4
+      },
+      "C_previous": {
+        "attempts": 1770,
+        "trials": 36,
+        "threshold": 12,
+        "hits": 19,
+        "false_matches": 0,
+        "controls": 36,
+        "exact": 4,
+        "multiple": 3
+      }
+    },
+    "pairs": {
+      "B": {
+        "tie": 33,
+        "loss": 2,
+        "gain": 1
+      },
+      "C": {
+        "tie": 33,
+        "loss": 1,
+        "gain": 2
+      }
+    }
+  }
+]

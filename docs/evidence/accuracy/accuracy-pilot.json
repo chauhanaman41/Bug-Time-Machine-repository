@@ -1,0 +1,797 @@
+{
+  "scope": "bugsinpy_8case_5project_pilot_local_docker_not_m4_signoff",
+  "cases": [
+    {
+      "app_id": "bugsinpy_tqdm_1",
+      "project": "tqdm",
+      "bug_id": 1,
+      "buggy_commit": "8cc777fe8401a05d07f2c97e65d15e4460feab88",
+      "fixed_commit": "c0dcf39b046d1b4ff6de14ac99ad9a1b10487512",
+      "base_image": "python:3.12-slim",
+      "projected_witness_tuples": [
+        [
+          41,
+          0,
+          2
+        ],
+        [
+          42,
+          0,
+          6
+        ]
+      ],
+      "canary_hits": [],
+      "buggy_digests": {
+        "index_or_top_digest": "sha256:2c5b51142a02a7392e06b00c45d9c3a8c4b64650dbe74149de5a3d14b1375603",
+        "linux_amd64_manifest_digest": "sha256:227fabca4f12ac8173734fade3c86643cc76deb796305cbcdbb70e568aeb6bc3",
+        "config_digest": "sha256:77cb434a4a5680e7a753efefa8fe4ede272771b02933b0a144dbad90b1028fca"
+      },
+      "fixed_digests": {
+        "index_or_top_digest": "sha256:26a2fcfe62c55587c772cdffbb32c3ab5a5cb39284f974f4e5f18dfe99cb4925",
+        "linux_amd64_manifest_digest": "sha256:ed43944c51a5dd9ca6fc0c3defc66a1232d1abe18f69edf1d60374c4f6b22058",
+        "config_digest": "sha256:38970d176f200ae9a1aad3bbeebfdb5eaf57fd989d9977d26e2eb5af6612030e"
+      },
+      "isolation": {
+        "uid": 10001,
+        "ro_blocked": true,
+        "docker_sock": false,
+        "aws_env": [],
+        "no_new_privs": true
+      },
+      "buggy_witness_oracle_pass": false,
+      "buggy_witness_exc_code": "exc_type_error",
+      "buggy_clean_oracle_pass": true,
+      "fixed_witness_oracle_pass": true,
+      "fixed_clean_oracle_pass": true
+    },
+    {
+      "app_id": "bugsinpy_tqdm_3",
+      "project": "tqdm",
+      "bug_id": 3,
+      "buggy_commit": "c2599e3cd6087429f48bae34347ec5d2473c8392",
+      "fixed_commit": "73962a47026dd980ac0758820efc9c41cbf938e0",
+      "base_image": "python:3.12-slim",
+      "projected_witness_tuples": [
+        [
+          44,
+          0,
+          0
+        ],
+        [
+          45,
+          0,
+          0
+        ],
+        [
+          46,
+          0,
+          4
+        ]
+      ],
+      "canary_hits": [],
+      "buggy_digests": {
+        "index_or_top_digest": "sha256:3a1dbb22e627432a6fc6ab468fa771ad6a3c103a2555578b874d1db24f03926f",
+        "linux_amd64_manifest_digest": "sha256:f81da7412fcc281bff60c19cdeb9e129966b07a611b839c3a8ec83dad9e98599",
+        "config_digest": "sha256:f38bdfeb8aa700d8efdcbd25209442d3fa3ea8d1fdcb4f9ff70d1f61b66731aa"
+      },
+      "fixed_digests": {
+        "index_or_top_digest": "sha256:dae1b6b388cfad67f62dcfa5f0d3002828658444e2240aad38b6e0f31d9c4f20",
+        "linux_amd64_manifest_digest": "sha256:c5cfccf6abdda5da06618e3364663bb13c89b3e4bab8efb58b6fee2e60e92a22",
+        "config_digest": "sha256:0c4dc8a1fd2e59c5b949f2aceb4cc7bf45781aed755b8adecfdd0a598fd6fc76"
+      },
+      "isolation": {
+        "uid": 10001,
+        "ro_blocked": true,
+        "docker_sock": false,
+        "aws_env": [],
+        "no_new_privs": true
+      },
+      "buggy_witness_oracle_pass": false,
+      "buggy_witness_exc_code": "exc_type_error",
+      "buggy_clean_oracle_pass": true,
+      "fixed_witness_oracle_pass": true,
+      "fixed_clean_oracle_pass": true
+    },
+    {
+      "app_id": "bugsinpy_tqdm_4",
+      "project": "tqdm",
+      "bug_id": 4,
+      "buggy_commit": "03b347646492131d889871939b40457d29147216",
+      "fixed_commit": "964dee631d0ed30e2f799b42fc58ba5e73795a08",
+      "base_image": "python:3.12-slim",
+      "projected_witness_tuples": [
+        [
+          48,
+          0,
+          0
+        ],
+        [
+          49,
+          0,
+          5
+        ]
+      ],
+      "canary_hits": [],
+      "buggy_digests": {
+        "index_or_top_digest": "sha256:c674e405ab1b4ac4bed1651ff7256f896b4d6f4a77c296e071c74d246cbf3768",
+        "linux_amd64_manifest_digest": "sha256:8b2659cb244ab20c3b46783f2eaa6c9845e54630cad60ca430d708970f141413",
+        "config_digest": "sha256:d0e6188697814264a7a3967959918eda28b6d33d1081eed70e461036c33177d7"
+      },
+      "fixed_digests": {
+        "index_or_top_digest": "sha256:af0a449f92db3b8c4d43022a27c79c5dae220c3bcffd02e4d054f4749814d594",
+        "linux_amd64_manifest_digest": "sha256:d0fd6507b40c8b4ea6d71a4560d20916d56db72e799e1bfcd6d80b99039770f5",
+        "config_digest": "sha256:134b6ce57b0c4ff8216d0ca5e79862e123b16080ace09fb6183f4db1a6950b6e"
+      },
+      "isolation": {
+        "uid": 10001,
+        "ro_blocked": true,
+        "docker_sock": false,
+        "aws_env": [],
+        "no_new_privs": true
+      },
+      "buggy_witness_oracle_pass": false,
+      "buggy_witness_exc_code": "exc_type_error",
+      "buggy_clean_oracle_pass": true,
+      "fixed_witness_oracle_pass": true,
+      "fixed_clean_oracle_pass": true
+    },
+    {
+      "app_id": "bugsinpy_tqdm_9",
+      "project": "tqdm",
+      "bug_id": 9,
+      "buggy_commit": "9da1d5d116aec7a23d8f6dc22d5e23ecb1c40a7c",
+      "fixed_commit": "d877c1dfb4739852105f7b967a8fceb869ac5042",
+      "base_image": "python:3.12-slim",
+      "projected_witness_tuples": [
+        [
+          51,
+          0,
+          8
+        ]
+      ],
+      "canary_hits": [],
+      "buggy_digests": {
+        "index_or_top_digest": "sha256:69ff010108e7974414ff4bcf95f437315ceab21f6b7208ea2a5ee8d446e8d9bd",
+        "linux_amd64_manifest_digest": "sha256:5dedb4b92fd54b057e5739dce35622bbaac748120ecbd57908e695435884882a",
+        "config_digest": "sha256:95baa731808f460a776e0b200aa9146e26a9adae4d975d3550b961e21a1448b8"
+      },
+      "fixed_digests": {
+        "index_or_top_digest": "sha256:a23cade3a5a124f63e9941fb1741c02dbf3a66d29563cfb805adede522f7a51a",
+        "linux_amd64_manifest_digest": "sha256:a4d451933276a3afec2f52d74a76f4ea4e281084e5cad5678fc01bb5610f4fcf",
+        "config_digest": "sha256:fc57cdc3bc288f7b28d77fbcadec7824634a80918fb028060e7b86a9f43d7cd8"
+      },
+      "isolation": {
+        "uid": 10001,
+        "ro_blocked": true,
+        "docker_sock": false,
+        "aws_env": [],
+        "no_new_privs": true
+      },
+      "buggy_witness_oracle_pass": false,
+      "buggy_witness_exc_code": "exc_rounding_mismatch",
+      "buggy_clean_oracle_pass": true,
+      "fixed_witness_oracle_pass": true,
+      "fixed_clean_oracle_pass": true
+    },
+    {
+      "app_id": "bugsinpy_pysnooper_3",
+      "project": "PySnooper",
+      "bug_id": 3,
+      "buggy_commit": "6e3d797be3fa0a746fb5b1b7c7fea78eb926c208",
+      "fixed_commit": "15555ed760000b049aff8fecc79d29339c1224c3",
+      "base_image": "python:3.12-slim",
+      "projected_witness_tuples": [
+        [
+          53,
+          0,
+          1
+        ]
+      ],
+      "canary_hits": [],
+      "buggy_digests": {
+        "index_or_top_digest": "sha256:b221576cca845d94fd66e69dcfd93de6c321be3b9f628f210d739f085422c862",
+        "linux_amd64_manifest_digest": "sha256:b74c215d749248fe7be15991e0218924f7f40558737a6e739385265ce7c185f3",
+        "config_digest": "sha256:8fb44ac6d49884a17a9cd24eb1c155e989ce4e1a4b9675f688e3a2d2b8ea3e8b"
+      },
+      "fixed_digests": {
+        "index_or_top_digest": "sha256:3df062fd61521f365e31ba1cf81ebd49f353aefaa9c64b979aff849e38ca0a89",
+        "linux_amd64_manifest_digest": "sha256:45e914082748356d99cf982840940f83f8f8d635c090ba013720d18577258baa",
+        "config_digest": "sha256:7e2350f60814bba33b6d2b1bbece0755d039d0a1a2a34fd7462bdabb24b1a900"
+      },
+      "isolation": {
+        "uid": 10001,
+        "ro_blocked": true,
+        "docker_sock": false,
+        "aws_env": [],
+        "no_new_privs": true
+      },
+      "buggy_witness_oracle_pass": false,
+      "buggy_witness_exc_code": "exc_name_error",
+      "buggy_clean_oracle_pass": true,
+      "fixed_witness_oracle_pass": true,
+      "fixed_clean_oracle_pass": true
+    },
+    {
+      "app_id": "bugsinpy_cookiecutter_1",
+      "project": "cookiecutter",
+      "bug_id": 1,
+      "buggy_commit": "c15633745df6abdb24e02746b82aadb20b8cdf8c",
+      "fixed_commit": "7f6804c4953a18386809f11faf4d86898570debc",
+      "base_image": "python:3.12-slim",
+      "projected_witness_tuples": [
+        [
+          55,
+          0,
+          1
+        ]
+      ],
+      "canary_hits": [],
+      "buggy_digests": {
+        "index_or_top_digest": "sha256:f6a3fc17695bb1645d3d377f17abf1d0d80138640708910ddfd03aa80558ad51",
+        "linux_amd64_manifest_digest": "sha256:87c331ec9eedcef35771f82f3d95129380ddcb6deab3172ed52b04961fbea712",
+        "config_digest": "sha256:aa1ae6c58d64967081f68670199c194a2b5fa5cd5a2a699d3f4bc6d98fb09ae5"
+      },
+      "fixed_digests": {
+        "index_or_top_digest": "sha256:732520f8c0c55bf7b62d546f50c09cdc4b9196cbff5c1bf43a32062d3d5c031a",
+        "linux_amd64_manifest_digest": "sha256:e8c4fbd5604cc58c5181a02f677379cf437f2284b8a56b805462e3f378e4997d",
+        "config_digest": "sha256:2ca8acb2e35ce340397a28bdbbe88343a99aa7ad170bec3988aa94f11d896fba"
+      },
+      "isolation": {
+        "uid": 10001,
+        "ro_blocked": true,
+        "docker_sock": false,
+        "aws_env": [],
+        "no_new_privs": true
+      },
+      "buggy_witness_oracle_pass": false,
+      "buggy_witness_exc_code": "exc_unicode_decode",
+      "buggy_clean_oracle_pass": true,
+      "fixed_witness_oracle_pass": true,
+      "fixed_clean_oracle_pass": true
+    },
+    {
+      "app_id": "bugsinpy_httpie_3",
+      "project": "httpie",
+      "bug_id": 3,
+      "buggy_commit": "8c33e5e3d31d3cd6476c4d9bc963a4c529f883d2",
+      "fixed_commit": "589887939507ff26d36ec74bd2c045819cfa3d56",
+      "base_image": "python:3.12-slim",
+      "projected_witness_tuples": [
+        [
+          57,
+          0,
+          0
+        ]
+      ],
+      "canary_hits": [],
+      "buggy_digests": {
+        "index_or_top_digest": "sha256:ecac19e74e1ffdb8f5fd47cd24f63ccea3274bd1ece49f6c2d873519a66e9b6a",
+        "linux_amd64_manifest_digest": "sha256:919c86b14c6e277324a477b20f09c9ba83c9b25b4b80b9173ad6ec7665d36d43",
+        "config_digest": "sha256:e5f3a961d46edcdb0dd7079ac4b2f94dec08a051349f54c69cc185d3463a4f8f"
+      },
+      "fixed_digests": {
+        "index_or_top_digest": "sha256:e19fb81e8933f65c56a7891ef2d319319f6fe6f95cc328dfcd4c8e26f7ba371f",
+        "linux_amd64_manifest_digest": "sha256:0b02199f36ebeef347f819a62823d5c4eab763763852a7a1431ac5b5b730b469",
+        "config_digest": "sha256:8d3bb345001a60c501c842115520e9df5d13c2247b48c5761ee82547cb8914c5"
+      },
+      "isolation": {
+        "uid": 10001,
+        "ro_blocked": true,
+        "docker_sock": false,
+        "aws_env": [],
+        "no_new_privs": true
+      },
+      "buggy_witness_oracle_pass": false,
+      "buggy_witness_exc_code": "exc_attribute_error",
+      "buggy_clean_oracle_pass": true,
+      "fixed_witness_oracle_pass": true,
+      "fixed_clean_oracle_pass": true
+    },
+    {
+      "app_id": "bugsinpy_black_4",
+      "project": "black",
+      "bug_id": 4,
+      "buggy_commit": "65ea568e3301951f26e0e3b98f6d5dc80132e917",
+      "fixed_commit": "c7495b9aa098ef7a358fc74556359d21c6a4ba11",
+      "base_image": "python:3.10-slim",
+      "projected_witness_tuples": [
+        [
+          59,
+          0,
+          0
+        ]
+      ],
+      "canary_hits": [],
+      "buggy_digests": {
+        "index_or_top_digest": "sha256:bae66124c829eeff2798a4e14f93823d93248cc017205f20b1e6d57a51d5e067",
+        "linux_amd64_manifest_digest": "sha256:faf8e023335299a4c6113b1dd6c7a1aad70628539eff02cafc634d3d9f6ccc5e",
+        "config_digest": "sha256:acf19b1882778382b3e9e7506f605ea306876920ea0983d3cfdd407a3bf01e0f"
+      },
+      "fixed_digests": {
+        "index_or_top_digest": "sha256:113c3f5f96a77cd6486cc0e0469585774392065a13ca29860012068fbe8cdaa5",
+        "linux_amd64_manifest_digest": "sha256:a16e63cfe6a5cdb5934bdf02a4f6c0dd208101db537e6b8c78fa522eb5b8fae1",
+        "config_digest": "sha256:8b099181c522ec0070f7f9113ce35efdcdb00c1f093292697218f862a1ae0374"
+      },
+      "isolation": {
+        "uid": 10001,
+        "ro_blocked": true,
+        "docker_sock": false,
+        "aws_env": [],
+        "no_new_privs": true
+      },
+      "buggy_witness_oracle_pass": false,
+      "buggy_witness_exc_code": "exc_empty_lines_mismatch",
+      "buggy_clean_oracle_pass": true,
+      "fixed_witness_oracle_pass": true,
+      "fixed_clean_oracle_pass": true
+    }
+  ],
+  "modes": {
+    "B": {
+      "passed": 8,
+      "total": 8,
+      "wilson_95": [
+        0.6756,
+        1.0
+      ],
+      "cases": [
+        {
+          "app_id": "bugsinpy_tqdm_1",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 7,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_4",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 9,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_9",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 9,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_pysnooper_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 7,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_cookiecutter_1",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 7,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_httpie_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_black_4",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        }
+      ]
+    },
+    "Z": {
+      "passed": 8,
+      "total": 8,
+      "wilson_95": [
+        0.6756,
+        1.0
+      ],
+      "cases": [
+        {
+          "app_id": "bugsinpy_tqdm_1",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_4",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_9",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_pysnooper_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_cookiecutter_1",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_httpie_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_black_4",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        }
+      ]
+    },
+    "C": {
+      "passed": 8,
+      "total": 8,
+      "wilson_95": [
+        0.6756,
+        1.0
+      ],
+      "cases": [
+        {
+          "app_id": "bugsinpy_tqdm_1",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_4",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 7,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_9",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 9,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_pysnooper_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 7,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_cookiecutter_1",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_httpie_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_black_4",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        }
+      ]
+    },
+    "D": {
+      "passed": 8,
+      "total": 8,
+      "wilson_95": [
+        0.6756,
+        1.0
+      ],
+      "cases": [
+        {
+          "app_id": "bugsinpy_tqdm_1",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 9,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_4",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 10,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_tqdm_9",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 12,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_pysnooper_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 8,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_cookiecutter_1",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_httpie_3",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        },
+        {
+          "app_id": "bugsinpy_black_4",
+          "verified_on_buggy": true,
+          "cleared_on_fixed": true,
+          "controls": true,
+          "found": true,
+          "matches": 5,
+          "fresh": true,
+          "passed": true,
+          "attempts": 6,
+          "stop_reason": "matched"
+        }
+      ]
+    }
+  },
+  "ambiguity": {
+    "tqdm_9_float_sensitivity_separate_from_int_policy": {
+      "total_samples": 9,
+      "has_collision": true,
+      "collision_groups": 3,
+      "wilson_collision_rate_95": [
+        0.4385,
+        1.0
+      ],
+      "top_candidate_unapproved": {
+        "field_name": "near_decimal_threshold_unapproved",
+        "remaining_collisions": 0,
+        "separates_all": true,
+        "requires_privacy_review": true
+      }
+    }
+  },
+  "seed": 20261219,
+  "draft_only": true,
+  "sources": {
+    "experiments/bugsinpy_pilot/run_pilot.py": "735f53f960c1e568927cf4f68763a782ee41478d329fe55ff1a48aff6761a4ef",
+    "experiments/bugsinpy_pilot/worker_harness.py": "d598e62a31a2f2ed5dbef141a327a446fa928f85bf1b311a71150794ec181450",
+    "src/btm/strategy_compiler.py": "32a5fb95a11a3254215f5be0dd60228080bc21dc6d5f142e6bfd4c9a48c2aac4",
+    "src/btm/reconstruction.py": "6d6b2229856da7c494221479a79d1d09d7b0f470cc11ad4e01d94840f74fb26b",
+    "src/btm/verification.py": "0d9e8c6e6c629ecb22750d1a12f1a63177a805fae05e246a195f09db90fb2cf0",
+    "experiments/bugsinpy_pilot/drafts/policies/bugsinpy_black_4-policy.json": "2b0c4df2dc909dca1e2b59c4043435ed273469abc4d484ae888f4f64e9f4a4f8",
+    "experiments/bugsinpy_pilot/drafts/policies/bugsinpy_cookiecutter_1-policy.json": "9fc5c72c781fdd297c06835764d6c6820d8fd1a470c584226682e6ade16dda02",
+    "experiments/bugsinpy_pilot/drafts/policies/bugsinpy_httpie_3-policy.json": "e4b09c7afe8369d1ec821d5cff7cd8f9e6c81aac2e2ab6b56570927b6bd5d1a8",
+    "experiments/bugsinpy_pilot/drafts/policies/bugsinpy_pysnooper_3-policy.json": "b91e7378d1e109defbd6d99cc5fd49f9d175c4fc7817dc4131861511ca326959",
+    "experiments/bugsinpy_pilot/drafts/policies/bugsinpy_tqdm_1-policy.json": "b8897454e956a2f695a44c382e7f1893356337078672984f22d9c366190f52c7",
+    "experiments/bugsinpy_pilot/drafts/policies/bugsinpy_tqdm_3-policy.json": "84b794895317d4c1532d0d19bea8fc9476c9cf30af8df68e44a58cd3c70d9b0d",
+    "experiments/bugsinpy_pilot/drafts/policies/bugsinpy_tqdm_4-policy.json": "4582e9995e628f77aae67b8426611710068217d32099fb23c6a2d9d7535a1002",
+    "experiments/bugsinpy_pilot/drafts/policies/bugsinpy_tqdm_9-policy.json": "166e99c9cbd5480eb1da3292b4912d02ec08f3633b6972cfc87b25647e6355c3",
+    "experiments/bugsinpy_pilot/drafts/srpds/bugsinpy_black_4-srpd.json": "cfb7d8ec764c47c435c27f2345694a01bd2c8927842998b97e13a88cfb1f9efd",
+    "experiments/bugsinpy_pilot/drafts/srpds/bugsinpy_cookiecutter_1-srpd.json": "f8d23d0b0d018c18389b904d25d0b095adc2f685cc6ca9cd00c0d239fdc05cc3",
+    "experiments/bugsinpy_pilot/drafts/srpds/bugsinpy_httpie_3-srpd.json": "ebc928b1b5d68607e838ac9e0263df2e04ed0434da1e5225f21a406f04785c72",
+    "experiments/bugsinpy_pilot/drafts/srpds/bugsinpy_pysnooper_3-srpd.json": "f6515c01872f10a142ff76817196d51c3e85077fed8a040947791b7d651faa88",
+    "experiments/bugsinpy_pilot/drafts/srpds/bugsinpy_tqdm_1-srpd.json": "11a0f051fa51333187ca0b6b8179f43dc4a4c98f60bb5889693652c6e418b2b4",
+    "experiments/bugsinpy_pilot/drafts/srpds/bugsinpy_tqdm_3-srpd.json": "d597e202d922b2749ff365e68aef6fc1463cc40fc1a600af23f7587e1f70f8ec",
+    "experiments/bugsinpy_pilot/drafts/srpds/bugsinpy_tqdm_4-srpd.json": "b65e945579d2fc4029f5cc8370444e32801ad2de3ad1efc8d877ca6302410e0e",
+    "experiments/bugsinpy_pilot/drafts/srpds/bugsinpy_tqdm_9-srpd.json": "5c95752f6da3c489bd67135dc3382ceef212f382aa1e8275121e4b4920f9c13d"
+  }
+}

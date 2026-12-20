@@ -2,6 +2,10 @@
 
 # Bug Time Machine
 
+Run `bash scripts/demo.sh conformance --limit 95` after [preparing the public corpus](docs/evidence/accuracy-review.md). The latest seven-package evaluation found 13/27 labeled differences at 95 inputs and 27/27 at 281.
+
+The [accuracy review](docs/evidence/accuracy-review.md) reports [103/180 guided discoveries on each of two synthetic sets](conversation.md) and 8/8 previously known historical replays. Use `bash scripts/demo.sh capture-check` to test capture separately.
+
 Investigate a failure using approved evidence and synthetic requests. The long-term goal is replay on the original registered build without retaining private request bodies.
 
 **Start the connected demo** with `bash scripts/demo.sh ui` in Ubuntu or WSL2. Follow the [reviewer guide](SUBMISSION.md) to capture a FastAPI failure, verify the signed envelope and replay it inside Docker. The [results](docs/evidence/local_submission.md) cover the local terminal, CLI, adaptive recorder and blind synthetic search.
@@ -17,6 +21,20 @@ python btm_tui.py
 ```
 
 Press **Enter** on Cart total to see two different bugs with the same symptom. Press **P** to try a new evidence field. Press **2** to explore dependencies, **3** to draft an operation, **4** to check tools, **5** for help or **6** to read the docs. **Q** exits. No dependency installation or credentials are required. Use `python btm_tui.py --plain` for line mode.
+
+## Documentation web portal
+
+Browse specs, architecture diagrams, gate status, and verified evidence at [https://d3n673y9kv3upz.cloudfront.net](https://d3n673y9kv3upz.cloudfront.net) (deployed separately from the backend API stack via CloudFront + private S3). This is a static documentation portal only—Bug Time Machine itself runs locally on Linux `amd64`.
+
+Run or build locally from [web/](web/package.json):
+
+```text
+npm --prefix web ci
+npm --prefix web run dev
+npm --prefix web run build
+```
+
+Hosting blueprint: [web/aws-hosting/template.yaml](web/aws-hosting/template.yaml) and [deployment notes](web/aws-hosting/README.md).
 
 ## Choose a task
 
@@ -34,6 +52,7 @@ This folder does not need Git history to run the console. For a revision compari
 | Review generator ideas | [Reconstruction research](docs/reproduction/RECONSTRUCTION_INNOVATIONS.md) |
 | Start a coding-agent session | [Instructions](AGENTS.md) and [milestones](PLANS.md) |
 | Test the offline console | Run `python -m unittest discover -s tests -v` |
+| Browse the static web docs portal | [Live docs site](https://d3n673y9kv3upz.cloudfront.net) or [web/aws-hosting guide](web/aws-hosting/README.md) |
 | Check documentation | Run `python scripts/audit_docs.py` |
 
 ## Specification index

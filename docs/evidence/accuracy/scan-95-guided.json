@@ -1,0 +1,76 @@
+{
+  "seed": 14666388134950511705,
+  "image": "btm-demo@sha256:f2acfaecd919681a3c91f539251b81b03b2c56a468adad7bc5598a33e7b49719",
+  "results": {
+    "msgspec": {
+      "inputs": 95,
+      "strategy": "guided",
+      "errors": 0,
+      "disagreements": [],
+      "unexpected": []
+    },
+    "pysimdjson": {
+      "inputs": 95,
+      "strategy": "guided",
+      "errors": 0,
+      "disagreements": [],
+      "unexpected": []
+    },
+    "cysimdjson": {
+      "inputs": 95,
+      "strategy": "guided",
+      "errors": 0,
+      "disagreements": [],
+      "unexpected": []
+    },
+    "yyjson": {
+      "inputs": 95,
+      "strategy": "guided",
+      "errors": 0,
+      "disagreements": [],
+      "unexpected": []
+    },
+    "jiter": {
+      "inputs": 95,
+      "strategy": "guided",
+      "errors": 0,
+      "disagreements": [
+        57,
+        62,
+        68
+      ],
+      "unexpected": []
+    },
+    "ijson": {
+      "inputs": 95,
+      "strategy": "guided",
+      "errors": 0,
+      "disagreements": [],
+      "unexpected": []
+    },
+    "json-parser": {
+      "inputs": 95,
+      "strategy": "guided",
+      "errors": 0,
+      "disagreements": [
+        33,
+        35,
+        71,
+        72,
+        76,
+        80,
+        135,
+        136,
+        210,
+        213
+      ],
+      "unexpected": [
+        9,
+        22,
+        154,
+        164,
+        167
+      ]
+    }
+  }
+}

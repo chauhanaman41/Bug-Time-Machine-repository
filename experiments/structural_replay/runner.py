@@ -338,8 +338,14 @@ def evaluate_open_matrix(
                 verified = ver.result == ReplayOutcome.SAME_FAILURE_VERIFIED
                 if verified and sc.fixed_app is not None:
                     fixed_res = sc.fixed_app(cand)
-                    if matches_normalized_symptom(fixed_res, sc.target_failure) and pred.check_fn(fixed_res, sc.target_failure):
-                        verified = False
+                    verified = (
+                        fixed_res.execution_completed and fixed_res.app_invoked
+                        and fixed_res.reset_status == "clean"
+                        and fixed_res.app_outcome == AppOutcome.OK
+                        and fixed_res.exception_class_id is None
+                    )
+                elif verified:
+                    verified = False
             if verified:
                 passed += 1
             per_case.append(

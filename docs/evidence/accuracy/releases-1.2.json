@@ -1,0 +1,96 @@
+{
+  "image": "btm-demo@sha256:f2acfaecd919681a3c91f539251b81b03b2c56a468adad7bc5598a33e7b49719",
+  "lock_sha256": "deced0fcf72594cc059a6550399d9eeaeb0b782f6a09c7bff6a3a5aa3949cd47",
+  "results": [
+    {
+      "project": "more-itertools",
+      "mode": "B",
+      "controls": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "attempts": 1,
+      "compiler": "1.2",
+      "repeats": 5,
+      "corrected": true
+    },
+    {
+      "project": "more-itertools",
+      "mode": "C",
+      "controls": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "attempts": 1,
+      "compiler": "1.2",
+      "repeats": 5,
+      "corrected": true
+    },
+    {
+      "project": "boltons",
+      "mode": "B",
+      "controls": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "attempts": 1,
+      "compiler": "1.2",
+      "repeats": 5,
+      "corrected": true
+    },
+    {
+      "project": "boltons",
+      "mode": "C",
+      "controls": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "attempts": 1,
+      "compiler": "1.2",
+      "repeats": 5,
+      "corrected": true
+    },
+    {
+      "project": "num2words",
+      "mode": "B",
+      "controls": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "attempts": 3,
+      "compiler": "1.2",
+      "repeats": 5,
+      "corrected": true
+    },
+    {
+      "project": "num2words",
+      "mode": "C",
+      "controls": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "passed": true,
+      "attempts": 3,
+      "compiler": "1.2",
+      "repeats": 5,
+      "corrected": true
+    }
+  ]
+}

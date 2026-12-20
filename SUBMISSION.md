@@ -53,12 +53,15 @@ The local service stores a private key, SQLite queue and default exports in `~/.
 
 ## Reproduce the measurements
 
+Use the [updated accuracy review](docs/evidence/accuracy-review.md) for the paired comparison, controls and historical matrix. The initial submission results below describe the prior compiler.
+
 Run from Ubuntu in the project root. Set the same pinned image as enrollment to include Docker in the tests. For the reviewed cache use
 
 ```bash
 export BTM_DEMO_IMAGE_REF=btm-demo@sha256:f2acfaecd919681a3c91f539251b81b03b2c56a468adad7bc5598a33e7b49719
 bash scripts/check.sh
-bash scripts/demo.sh accuracy --seed 1377918365
+bash scripts/demo.sh capture-check
+bash scripts/demo.sh accuracy --compare --seed 1377918365
 python3 scripts/audit_docs.py
 ```
 

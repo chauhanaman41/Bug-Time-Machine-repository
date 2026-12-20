@@ -1,0 +1,44 @@
+[
+  {
+    "project": "more-itertools",
+    "version": "11.1.0",
+    "file": "more_itertools-11.1.0-py3-none-any.whl",
+    "sha256": "4b65538ae22f6fed0ce4874efd317463a7489796a0939fa66824dd542125a192",
+    "url": "https://files.pythonhosted.org/packages/e8/3d/1087453384dbde46a8c7f9356eead2c58be8a7bf156bca40243377c85715/more_itertools-11.1.0-py3-none-any.whl"
+  },
+  {
+    "project": "more-itertools",
+    "version": "11.2.0",
+    "file": "more_itertools-11.2.0-py3-none-any.whl",
+    "sha256": "e4c522352a24664c974d0be8382944107ae638281a06391a5a538366b5707fe5",
+    "url": "https://files.pythonhosted.org/packages/d4/f7/86f27473377a8ebdbdfedec5e62e87fbc24c4c88ed0a2a5ea0a12ee2229b/more_itertools-11.2.0-py3-none-any.whl"
+  },
+  {
+    "project": "boltons",
+    "version": "25.0.0",
+    "file": "boltons-25.0.0-py3-none-any.whl",
+    "sha256": "dc9fb38bf28985715497d1b54d00b62ea866eca3938938ea9043e254a3a6ca62",
+    "url": "https://files.pythonhosted.org/packages/45/7f/0e961cf3908bc4c1c3e027de2794f867c6c89fb4916fc7dba295a0e80a2d/boltons-25.0.0-py3-none-any.whl"
+  },
+  {
+    "project": "boltons",
+    "version": "26.0.0",
+    "file": "boltons-26.0.0-py3-none-any.whl",
+    "sha256": "ba077cac51b27532299634f87f5589b4080fa94a011b4d43a9247f775e9215c7",
+    "url": "https://files.pythonhosted.org/packages/00/01/4001033457f25ecdc2b1ffd513ca0b76200b9ea009dd64f6c1aad2dde133/boltons-26.0.0-py3-none-any.whl"
+  },
+  {
+    "project": "num2words",
+    "version": "0.5.10",
+    "file": "num2words-0.5.10-py3-none-any.whl",
+    "sha256": "0b6e5f53f11d3005787e206d9c03382f459ef048a43c544e3db3b1e05a961548",
+    "url": "https://files.pythonhosted.org/packages/eb/a2/ea800689730732e27711c41beed4b2a129b34974435bdc450377ec407738/num2words-0.5.10-py3-none-any.whl"
+  },
+  {
+    "project": "num2words",
+    "version": "0.5.11",
+    "file": "num2words-0.5.11-py3-none-any.whl",
+    "sha256": "0cabf605a9a0161282affc98ed682c32559963f73b05a23fd5f049b6fa8a2603",
+    "url": "https://files.pythonhosted.org/packages/6c/e5/9ee14acf01cfb3dd49bb220abb2bc231203ad6a50d44455f52e710ab01ef/num2words-0.5.11-py3-none-any.whl"
+  }
+]

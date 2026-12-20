@@ -14,11 +14,15 @@ from btm.strategy_compiler import FieldContract, PublicOperationContract, compil
 from btm.verification import is_different_failure, matches_normalized_symptom
 
 
-def evaluate(seed):
+def evaluate(seed, compare=False, previous=False):
     rng = random.Random(seed)
     target = SafeFailure(FailureKind.EXCEPTION, 33, "exc_arithmetic", "handler", (33, 44))
     contract = PublicOperationContract(33, "billing", (FieldContract("units", "int", 4, 1, 1000),))
     scores = {arm: Counter() for arm in ("B", "C")}
+    baseline = "_previous" if previous else "_original"
+    if compare:
+        scores.update({arm + baseline: Counter() for arm in ("B", "C")})
+    pairs = {"B": Counter(), "C": Counter()}
     for family in ("threshold", "exact", "multiple"):
         for point in rng.sample(range(2, 1001), 12):
             # Generate an incident from a private defect. The search sees only the
@@ -49,9 +53,13 @@ def evaluate(seed):
                     "1.0",
                 )
 
-            for arm, counter in scores.items():
+            results = {}
+            for label, counter in scores.items():
+                arm = label[0]
                 compiled = compile_strategy(
                     mode=arm,
+                    enhanced=previous or label == arm,
+                    previous=previous and label != arm,
                     public_contract=contract,
                     approved_features=[[4, 0, extract_integer_bucket(point)]] if arm == "C" else [],
                 )
@@ -68,14 +76,22 @@ def evaluate(seed):
                         counter["false_matches"] += int(hit)
                         counter["controls"] += 1
                     else:
+                        results[label] = hit
                         counter["attempts"] += result.candidates_tried
                         counter["trials"] += 1
                         counter[family] += int(hit)
                         counter["hits"] += int(hit)
-    return {"seed": seed, "scores": scores}
+            if compare:
+                for arm in pairs:
+                    delta = int(results[arm]) - int(results[arm + baseline])
+                    pairs[arm][{0: "tie", 1: "gain", -1: "loss"}[delta]] += 1
+    return {"seed": seed, "scores": scores, "pairs": pairs if compare else {}}
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--seed", type=int, default=secrets.randbits(32))
-    print(json.dumps(evaluate(parser.parse_args().seed)))
+    parser.add_argument("--compare", action="store_true")
+    parser.add_argument("--previous", action="store_true")
+    args = parser.parse_args()
+    print(json.dumps(evaluate(args.seed, args.compare or args.previous, args.previous)))

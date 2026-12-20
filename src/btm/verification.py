@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from typing import Any, Callable
 
 from btm.contracts.common import (
+    AppOutcome,
     CloudReportResult,
     EvidenceLevel,
     FailureKind,
@@ -62,9 +63,20 @@ class PredicateRegistry:
         return self._items.get((predicate_id, predicate_version))
 
 
+def _valid_failure(result: EvaluationResult) -> bool:
+    return (
+        result.execution_completed and result.app_invoked and result.reset_status == "clean"
+        and result.app_outcome in (
+            AppOutcome.APPLICATION_EXCEPTION, AppOutcome.REGISTERED_INVARIANT_FAILURE,
+            AppOutcome.APPLICATION_PROCESS_TERMINATED,
+        )
+        and bool(result.exception_class_id)
+    )
+
+
 def matches_normalized_symptom(result: EvaluationResult, target: SafeFailure) -> bool:
     """Match normalized failure signature only (never raw str/repr/paths/timestamps)."""
-    if not result.execution_completed or not result.app_invoked:
+    if not _valid_failure(result):
         return False
     if result.exception_class_id != target.exception_code:
         return False
@@ -76,7 +88,7 @@ def matches_normalized_symptom(result: EvaluationResult, target: SafeFailure) ->
 
 
 def is_different_failure(result: EvaluationResult, target: SafeFailure) -> bool:
-    if not result.execution_completed or not result.app_invoked:
+    if not _valid_failure(result):
         return False
     if result.exception_class_id is None:
         return False
@@ -141,6 +153,7 @@ def verify_five_runs(
         except BudgetExceeded:
             budget_exhausted = True
             break
+        started = ledger.elapsed_seconds()
         is_fresh = idx == required_runs - 1
         if is_fresh:
             fresh_used = True
@@ -148,6 +161,10 @@ def verify_five_runs(
         else:
             res = run_on_persistent(candidate)
         total += 1
+        if ledger.elapsed_seconds() - started >= ledger.limits.per_candidate_seconds:
+            ledger.timeouts += 1
+            budget_exhausted = True
+            break
         if res.reset_status != "clean":
             reset_ok = False
         pred_ok = matches_normalized_symptom(res, target) and predicate.check_fn(res, target)
@@ -155,7 +172,7 @@ def verify_five_runs(
             matching += 1
             if is_fresh:
                 fresh_matched = True
-        elif res.exception_class_id is not None and not matches_normalized_symptom(res, target):
+        elif is_different_failure(res, target):
             saw_other = True
 
     # The last response can arrive after a timely dispatch.

@@ -1,0 +1,33 @@
+{
+  "seed": 6946444717013636092,
+  "projects": [
+    "orjson",
+    "ujson",
+    "simplejson"
+  ],
+  "wheels": {
+    "orjson": {
+      "url": "https://files.pythonhosted.org/packages/ea/8c/bb07c368abbf4021c4cd01c12edb526e00090f7f750ff1b88da6e6b6c7a6/orjson-3.13.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "bceadfd314bd238f584fc229a4bbaf0e573597e7a026dec5429fbf29fd66c641",
+      "version": "3.13.0"
+    },
+    "ujson": {
+      "url": "https://files.pythonhosted.org/packages/89/2b/7bd28bb72e20638fc18bef8eac5bf3eebd8c776293b58e8e74ecd9eb746c/ujson-6.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "bc8678ee265df15562b382d6a446bc0e5712f41b08e5ff59fd4ae9e28c7ed4e0",
+      "version": "6.1.0"
+    },
+    "simplejson": {
+      "url": "https://files.pythonhosted.org/packages/c9/e4/da953f0f6202c0f080a6b3e3e906a8bb7eb885615eacff28b9877d5eddf5/simplejson-4.3.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+      "sha256": "ce5726e85a8462580b3c3f5098e9bcaa2d10dfd28233451aad5638a9d16b6d1c",
+      "version": "4.3.0"
+    },
+    "rapidjson": {
+      "url": "https://files.pythonhosted.org/packages/5f/68/a847224f2a1e52c373e4ae5aaf7dad77965ef86c0769e8ebf6c9b25ae6a4/python_rapidjson-1.26-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "5cd0096f6f5be204d53c140fc831e166f8005e4015d9208258041c3931ece4e3",
+      "version": "1.26"
+    }
+  },
+  "url": "https://codeload.github.com/nst/JSONTestSuite/zip/1ef36fa01286573e846ac449e8683f8833c5b26a",
+  "sha256": "5b205e1f9533123411e794f1f052cf50df8e723a855f629a07f777f472af53d8",
+  "holdout_seed": 42399405153772201
+}

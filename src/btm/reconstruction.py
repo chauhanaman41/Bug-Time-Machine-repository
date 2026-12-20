@@ -124,7 +124,14 @@ def run_bounded_search(
             stop_reason = exc.safe_message
             raise
         tried += 1
+        started = time.monotonic()
         result = execute_candidate(candidate)
+        finished = time.monotonic()
+        if finished - started >= ledger.limits.per_candidate_seconds or finished >= ledger.search_cutoff_monotonic():
+            ledger.timeouts += 1
+            budget_exhausted = True
+            stop_reason = "LATE_SEARCH_RESPONSE"
+            raise BudgetExceeded(SafeErrorCode.BUDGET_EXHAUSTED, stop_reason)
         if matches_target(result):
             found_candidate = dict(candidate)
             found_result = result
